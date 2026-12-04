@@ -1,0 +1,10 @@
+{
+  "_info": "Персональные правила для конкретных модов. Добавьте объект в overrides: match (часть имени/файла), category, rank (меньше = выше), note.",
+  "_example": {
+    "match": "my-promods-bridge",
+    "category": "MAP_FIXES",
+    "rank": 1,
+    "note": "Мой мост — прямо над Promods"
+  },
+  "overrides": []
+}
