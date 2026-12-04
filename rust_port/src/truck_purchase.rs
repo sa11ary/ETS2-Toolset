@@ -660,7 +660,8 @@ fn apply_for_model(
         if candidate.path == current {
             break;
         }
-        let replacement = group_replacement(items, group, candidate, offset, slot_name, extra, counter);
+        let replacement =
+            group_replacement(items, group, candidate, offset, slot_name, extra, counter);
         let trial = with_replacement(items, group, replacement);
         if configuration_valid(catalog, model, &trial) {
             return Some(trial);
@@ -670,9 +671,12 @@ fn apply_for_model(
 }
 
 fn definition_conflicts_with(definition: &Definition, unit_id: &str) -> bool {
-    if unit_id.is_empty() { return false; }
+    if unit_id.is_empty() {
+        return false;
+    }
     truck_catalog::array_values(definition, "conflict_with")
-        .iter().any(|pattern| pattern == unit_id)
+        .iter()
+        .any(|pattern| pattern == unit_id)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -688,9 +692,12 @@ fn apply_pair(
     prefix: &str,
 ) -> Option<Vec<AccItem>> {
     let mut first_candidates: Vec<&Definition> = candidates_for(pool, save_type, first, prefix, "")
-        .into_iter().collect();
-    let mut second_candidates: Vec<&Definition> = candidates_for(pool, save_type, second, prefix, "")
-        .into_iter().collect();
+        .into_iter()
+        .collect();
+    let mut second_candidates: Vec<&Definition> =
+        candidates_for(pool, save_type, second, prefix, "")
+            .into_iter()
+            .collect();
     // Prefer the maximum cabin (highest price) and the smallest compatible
     // chassis (lowest price).  Skip special-edition chassis such as 100y /
     // anniversary — they require addons the generator does not synthesise.
@@ -700,8 +707,11 @@ fn apply_pair(
         return None;
     }
     let current = |group: &[String]| {
-        items.iter().find(|item| item.group() == group)
-            .map(|item| item.path.trim_start_matches('/').to_string()).unwrap_or_default()
+        items
+            .iter()
+            .find(|item| item.group() == group)
+            .map(|item| item.path.trim_start_matches('/').to_string())
+            .unwrap_or_default()
     };
     let current_first = current(first);
     let current_second = current(second);
@@ -711,7 +721,7 @@ fn apply_pair(
         // Always prefer the most expensive cabin; do not stop at the current
         // one just because it happens to be listed first.
         let _ = &current_first;
-            let id = &primary.unit_id;
+        let id = &primary.unit_id;
         for secondary in &second_candidates {
             let p = secondary.path.to_lowercase();
             if p.contains("100y") || p.contains("anniversary") || p.contains("_100") {
@@ -724,22 +734,35 @@ fn apply_pair(
             // different one, and the current chassis is usually listed before
             // the compatible long variant.
             let mut trial = with_replacement(
-                items, first, group_replacement(items, first, primary, "", "", &[], counter));
+                items,
+                first,
+                group_replacement(items, first, primary, "", "", &[], counter),
+            );
             trial = with_replacement(
-                &trial, second, group_replacement(items, second, secondary, "", "", &[], counter));
+                &trial,
+                second,
+                group_replacement(items, second, secondary, "", "", &[], counter),
+            );
             // Validate only the core mechanical slots.  Accessories carried
             // over from the template are tied to the OLD cabin (e.g. an
             // interior `suitable_for: duty...`), so they must not reject the
             // new cabin — they will be re-upgraded after the pair is chosen.
-            let core: Vec<AccItem> = trial.iter()
+            let core: Vec<AccItem> = trial
+                .iter()
                 .filter(|item| {
                     let g = item.group();
                     g.first().map(String::as_str) == Some("core")
-                        && matches!(g.get(1).map(String::as_str),
-                            Some("data") | Some("cabin") | Some("chassis")
-                            | Some("engine") | Some("transmission"))
+                        && matches!(
+                            g.get(1).map(String::as_str),
+                            Some("data")
+                                | Some("cabin")
+                                | Some("chassis")
+                                | Some("engine")
+                                | Some("transmission")
+                        )
                 })
-                .cloned().collect();
+                .cloned()
+                .collect();
             let valid = configuration_valid(catalog, model, &core);
             if valid {
                 return Some(trial);
@@ -755,15 +778,21 @@ fn apply_pair(
 /// old template would invalidate the whole configuration.
 fn prune_incompatible_accessories(catalog: &TruckCatalog, model: &str, items: &mut Vec<AccItem>) {
     let ids = configuration_ids(catalog, model, items);
-    let paths: HashSet<String> = items.iter()
-        .map(|item| item.path.trim_start_matches('/').to_string()).collect();
+    let paths: HashSet<String> = items
+        .iter()
+        .map(|item| item.path.trim_start_matches('/').to_string())
+        .collect();
     items.retain(|item| {
         let Some(def) = catalog.defs.get(item.path.trim_start_matches('/')) else {
             return true; // mod-provided parts are preserved
         };
         for conflict in truck_catalog::array_values(def, "conflict_with") {
-            if ids.iter().any(|id| truck_catalog::pattern_matches(&conflict, id))
-                || paths.iter().any(|p| truck_catalog::pattern_matches(&conflict, p))
+            if ids
+                .iter()
+                .any(|id| truck_catalog::pattern_matches(&conflict, id))
+                || paths
+                    .iter()
+                    .any(|p| truck_catalog::pattern_matches(&conflict, p))
             {
                 return false;
             }
@@ -799,8 +828,17 @@ fn upgrade_configuration(
         if let Some(path) = catalog.models.get(model) {
             if catalog.defs.contains_key(path) {
                 if let Some(next) = apply_for_model(
-                    catalog, model, pool, &items, &mut counter,
-                    "vehicle_accessory", &data_group, path, "", "", &[],
+                    catalog,
+                    model,
+                    pool,
+                    &items,
+                    &mut counter,
+                    "vehicle_accessory",
+                    &data_group,
+                    path,
+                    "",
+                    "",
+                    &[],
                 ) {
                     items = next;
                     changed += 1;
@@ -812,8 +850,17 @@ fn upgrade_configuration(
     // Engine first: raw capability defines which chassis/cabin combinations work.
     let engine_group = vec!["core".to_string(), "engine".to_string()];
     if let Some(next) = apply_for_model(
-        catalog, model, pool, &items, &mut counter,
-        "vehicle_accessory", &engine_group, &prefix, "", "", &[],
+        catalog,
+        model,
+        pool,
+        &items,
+        &mut counter,
+        "vehicle_accessory",
+        &engine_group,
+        &prefix,
+        "",
+        "",
+        &[],
     ) {
         items = next;
         changed += 1;
@@ -823,8 +870,15 @@ fn upgrade_configuration(
     let cabin_group = vec!["core".to_string(), "cabin".to_string()];
     let chassis_group = vec!["core".to_string(), "chassis".to_string()];
     if let Some(next) = apply_pair(
-        catalog, model, pool, &items, &mut counter,
-        "vehicle_accessory", &cabin_group, &chassis_group, &prefix,
+        catalog,
+        model,
+        pool,
+        &items,
+        &mut counter,
+        "vehicle_accessory",
+        &cabin_group,
+        &chassis_group,
+        &prefix,
     ) {
         items = next;
         changed += 2;
@@ -839,8 +893,17 @@ fn upgrade_configuration(
             "vehicle_accessory"
         };
         if let Some(next) = apply_for_model(
-            catalog, model, pool, &items, &mut counter,
-            save_type, &group, &prefix, "", "", &[],
+            catalog,
+            model,
+            pool,
+            &items,
+            &mut counter,
+            save_type,
+            &group,
+            &prefix,
+            "",
+            "",
+            &[],
         ) {
             items = next;
             changed += 1;
@@ -851,13 +914,30 @@ fn upgrade_configuration(
     let mut wheel_dirs: Vec<&str> = WHEEL_DIRS.to_vec();
     wheel_dirs.sort_unstable();
     for directory in wheel_dirs {
-        let offsets: &[&str] = if directory.starts_with("r_") { &["0", "2"] } else { &["0"] };
+        let offsets: &[&str] = if directory.starts_with("r_") {
+            &["0", "2"]
+        } else {
+            &["0"]
+        };
         for offset in offsets {
-            let group = vec!["wheel".to_string(), directory.to_string(), offset.to_string()];
+            let group = vec![
+                "wheel".to_string(),
+                directory.to_string(),
+                offset.to_string(),
+            ];
             let wheel_prefix = format!("def/vehicle/{}/", directory);
             if let Some(next) = apply_for_model(
-                catalog, model, pool, &items, &mut counter,
-                "vehicle_wheel_accessory", &group, &wheel_prefix, offset, "", &[],
+                catalog,
+                model,
+                pool,
+                &items,
+                &mut counter,
+                "vehicle_wheel_accessory",
+                &group,
+                &wheel_prefix,
+                offset,
+                "",
+                &[],
             ) {
                 items = next;
                 changed += 1;
@@ -869,22 +949,41 @@ fn upgrade_configuration(
     let mut addon_slots: BTreeSet<(String, String)> = BTreeSet::new();
     let acc_root = format!("def/vehicle/truck/{}/accessory/", model);
     for path in catalog.defs.keys() {
-        if !path.starts_with(&acc_root) { continue; }
+        if !path.starts_with(&acc_root) {
+            continue;
+        }
         let rest = &path[acc_root.len()..];
-        let Some(slot) = rest.split('/').next() else { continue };
-        if slot.is_empty() { continue; }
+        let Some(slot) = rest.split('/').next() else {
+            continue;
+        };
+        if slot.is_empty() {
+            continue;
+        }
         addon_slots.insert((slot.to_string(), format!("{}{}/", acc_root, slot)));
     }
     for (slot, item_prefix) in addon_slots {
         let group = vec!["acc".to_string(), slot.clone()];
-        if items.iter().any(|current| current.group() == group) { continue; }
-        let save_type = catalog.defs.values()
+        if items.iter().any(|current| current.group() == group) {
+            continue;
+        }
+        let save_type = catalog
+            .defs
+            .values()
             .find(|d| d.path.starts_with(&item_prefix) && is_accessory_type(&d.unit_type))
             .map(truck_catalog::definition_save_type)
             .unwrap_or_else(|| "vehicle_addon_accessory".to_string());
         if let Some(next) = apply_for_model(
-            catalog, model, pool, &items, &mut counter,
-            &save_type, &group, &item_prefix, "", "", &[],
+            catalog,
+            model,
+            pool,
+            &items,
+            &mut counter,
+            &save_type,
+            &group,
+            &item_prefix,
+            "",
+            "",
+            &[],
         ) {
             items = next;
             changed += 1;
@@ -1117,7 +1216,7 @@ fn synthetic_vehicle_block() -> String {
      wheels_wear_unfixable[0]: 0\n\
      fuel_relative: &3f800000\n\
      }\n"
-        .to_string()
+    .to_string()
 }
 
 /// Read-only structural donor for a catalog-only truck.  Game preview data is
@@ -1142,11 +1241,7 @@ fn fallback_vehicle_block(state: &SaveState, catalog: &TruckCatalog, model: &str
         .unwrap_or_else(synthetic_vehicle_block)
 }
 
-fn fallback_template(
-    state: &SaveState,
-    catalog: &TruckCatalog,
-    model: &str,
-) -> Option<Template> {
+fn fallback_template(state: &SaveState, catalog: &TruckCatalog, model: &str) -> Option<Template> {
     let items = fallback_items(catalog, model)?;
     let power = template_power(catalog, model, &items);
     Some(Template {
@@ -1613,10 +1708,7 @@ pub fn prepare_purchase(
             garage_capacity(status)
         };
         let entries = sii::array_values(&block, "vehicles");
-        let occupied = entries
-            .iter()
-            .filter(|value| !is_empty_slot(value))
-            .count() as i64;
+        let occupied = entries.iter().filter(|value| !is_empty_slot(value)).count() as i64;
         let free_count = (capacity - occupied).max(0);
         let mut remaining = free_count;
         for (index, value) in entries.iter().enumerate() {
@@ -1768,7 +1860,8 @@ pub fn prepare_purchase(
     let pool = build_pool(catalog);
     for model in &targets {
         let template = &templates[model];
-        let (mut items, mut upgrades) = upgrade_configuration(catalog, model, &template.items, &pool);
+        let (mut items, mut upgrades) =
+            upgrade_configuration(catalog, model, &template.items, &pool);
         // Drop accessories left over from the old cabin that declare a
         // `suitable_for` incompatible with the newly chosen cabin; otherwise
         // the final validation would reject the whole upgrade and restore the
@@ -1961,7 +2054,7 @@ mod tests {
             models: HashMap::new(),
             previews: HashMap::new(),
             paths: HashSet::new(),
-        cache_version: 0,
+            cache_version: 0,
         };
         for model in models {
             let data_path = format!("def/vehicle/truck/{}/data.sii", model);
@@ -2067,10 +2160,14 @@ mod tests {
         let plan = prepare_purchase(&source, "ats", &test_catalog(), None).expect("plan");
         let added = &plan.report.added[0];
         assert!(
-            !plan.text.contains(&format!("my_vehicles[1]: {}", added.vehicle_id)),
+            !plan
+                .text
+                .contains(&format!("my_vehicles[1]: {}", added.vehicle_id)),
             "new truck must NOT be duplicated into my_vehicles"
         );
-        assert!(plan.text.contains(&format!("trucks[1]: {}", added.vehicle_id)));
+        assert!(plan
+            .text
+            .contains(&format!("trucks[1]: {}", added.vehicle_id)));
     }
 
     #[test]
@@ -2136,7 +2233,10 @@ mod tests {
             ],
         );
         let catalog = with_best_engine(base, USED_MODEL, "used_780");
-        assert!(source.contains("vehicles[2]: null"), "second free slot missing");
+        assert!(
+            source.contains("vehicles[2]: null"),
+            "second free slot missing"
+        );
 
         let options = inventory(&source, &catalog);
         let used_option = options
@@ -2201,7 +2301,8 @@ mod tests {
         sii::validate_edit(&source, &plan.text).expect("valid used-truck edit");
 
         let wanted: BTreeSet<String> = [USED_MODEL.to_string()].into_iter().collect();
-        let single = prepare_purchase(&source, "ats", &catalog, Some(&wanted)).expect("single plan");
+        let single =
+            prepare_purchase(&source, "ats", &catalog, Some(&wanted)).expect("single plan");
         assert_eq!(single.report.added.len(), 1);
         assert_eq!(single.report.added[0].model, USED_MODEL);
         assert!(single.text.contains(&best_path));
@@ -2244,7 +2345,8 @@ mod tests {
     #[test]
     fn free_slots_follow_capacity_and_occupancy() {
         // A tiny (status 6) garage that already holds a truck has no free slot.
-        let full_tiny = save(true).replace("status: 2\n vehicles: 2\n", "status: 6\n vehicles: 1\n");
+        let full_tiny =
+            save(true).replace("status: 2\n vehicles: 2\n", "status: 6\n vehicles: 1\n");
         assert_eq!(
             prepare_purchase(&full_tiny, "ats", &test_catalog(), None).unwrap_err(),
             "Нет свободных мест в купленных гаражах"
@@ -2393,10 +2495,7 @@ mod tests {
         let catalog = test_catalog();
         // A missing save, an empty save and a structurally broken save must
         // never turn a healthy catalog into "Моделей в каталоге: 0".
-        let broken = save(true).replace(
-            "profit_log : profit.p1",
-            "vehicle_accessory : acc.data",
-        );
+        let broken = save(true).replace("profit_log : profit.p1", "vehicle_accessory : acc.data");
         for text in ["", "   ", "not a SII save", broken.as_str()] {
             let options = inventory(text, &catalog);
             assert_eq!(options.len(), catalog.models.len(), "input: {text:?}");
@@ -2430,7 +2529,14 @@ mod tests {
             "engine.strong",
             &[("price", "5000"), ("torque", "2000")],
         );
-        for slot in ["cabin", "chassis", "transmission", "interior", "head_light", "paint_job"] {
+        for slot in [
+            "cabin",
+            "chassis",
+            "transmission",
+            "interior",
+            "head_light",
+            "paint_job",
+        ] {
             let unit_type = if slot == "paint_job" {
                 "accessory_paint_job_data"
             } else {
@@ -2471,7 +2577,11 @@ mod tests {
                 &format!("{rim_id}.strong"),
                 &[("price", "900")],
             );
-            let tire_dir = if dir.starts_with('f') { "f_tire" } else { "r_tire" };
+            let tire_dir = if dir.starts_with('f') {
+                "f_tire"
+            } else {
+                "r_tire"
+            };
             add(
                 &format!("def/vehicle/{tire_dir}/weak.sii"),
                 "accessory_wheel_data",
@@ -2482,7 +2592,10 @@ mod tests {
                 &format!("def/vehicle/{tire_dir}/strong.sii"),
                 "accessory_wheel_data",
                 &format!("{tire_id}.strong"),
-                &[("price", "900"), ("suitable_for[0]", &format!("{rim_id}.strong"))],
+                &[
+                    ("price", "900"),
+                    ("suitable_for[0]", &format!("{rim_id}.strong")),
+                ],
             );
         }
         for dir in ["f_hub", "r_hub", "f_nuts", "r_nuts"] {
@@ -2508,10 +2621,8 @@ mod tests {
     fn fitted_paths(text: &str, vehicle_id: &str) -> BTreeSet<String> {
         let lines = sii::lines(text);
         let units = sii::parse_units(text);
-        let by_id: HashMap<&str, &UnitSpan> = units
-            .iter()
-            .map(|unit| (unit.id.as_str(), unit))
-            .collect();
+        let by_id: HashMap<&str, &UnitSpan> =
+            units.iter().map(|unit| (unit.id.as_str(), unit)).collect();
         let vehicle = by_id
             .get(vehicle_id)
             .unwrap_or_else(|| panic!("missing vehicle {vehicle_id}"));
@@ -2553,10 +2664,16 @@ mod tests {
             "def/vehicle/r_nuts/part.sii".to_string(),
             "def/vehicle/f_cover/strong.sii".to_string(),
         ] {
-            assert!(fitted.contains(&expected), "missing strongest part {expected}");
+            assert!(
+                fitted.contains(&expected),
+                "missing strongest part {expected}"
+            );
         }
         for path in &fitted {
-            assert!(catalog.defs.contains_key(path), "invented accessory path {path}");
+            assert!(
+                catalog.defs.contains_key(path),
+                "invented accessory path {path}"
+            );
         }
         let vehicle_block = block_of(&plan.text, &added.vehicle_id);
         for field in ["odometer: 0", "engine_wear: 0", "fuel_relative: &3f800000"] {
@@ -2641,7 +2758,10 @@ mod tests {
         let garage = block_of(&plan.text, "garage.g1");
         assert!(garage.contains("vehicles: 3\n"));
         assert!(garage.contains("vehicles[1]: vehicle.other\n"));
-        assert!(garage.contains(&format!("vehicles[2]: {}\n", plan.report.added[0].vehicle_id)));
+        assert!(garage.contains(&format!(
+            "vehicles[2]: {}\n",
+            plan.report.added[0].vehicle_id
+        )));
         let player = block_of(&plan.text, ".player");
         assert!(player.contains("trucks[0]: vehicle.t1\n"));
         assert!(player.contains(&format!("trucks[1]: {}\n", plan.report.added[0].vehicle_id)));

@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use egui::epaint::{Direction, Shape};
-use egui::{Color32, Painter, Rect, RichText, Stroke, StrokeKind, Ui, UiBuilder, Vec2, pos2, vec2};
+use egui::{pos2, vec2, Color32, Painter, Rect, RichText, Stroke, StrokeKind, Ui, UiBuilder, Vec2};
 
 const RADIUS_CARD: f32 = 18.0;
 const RADIUS_CONTROL: f32 = 11.0;
@@ -66,11 +66,7 @@ pub fn border(palette: &BTreeMap<String, String>) -> Color32 {
 }
 
 pub fn text_color(palette: &BTreeMap<String, String>, muted: bool) -> Color32 {
-    fill(
-        palette,
-        if muted { "MUTED" } else { "TEXT" },
-        "#F5F5FA",
-    )
+    fill(palette, if muted { "MUTED" } else { "TEXT" }, "#F5F5FA")
 }
 
 pub fn faint(palette: &BTreeMap<String, String>) -> Color32 {
@@ -122,7 +118,9 @@ pub fn paint_gradient(p: &Painter, rect: Rect, radius: f32, from: Color32, to: C
         return;
     }
     p.rect_filled(rect, radius, mix(from, to, 0.5));
-    let inset = (radius * 0.55).min(rect.height() * 0.35).min(rect.width() * 0.35);
+    let inset = (radius * 0.55)
+        .min(rect.height() * 0.35)
+        .min(rect.width() * 0.35);
     let inner = rect.shrink(inset);
     if inner.width() > 1.0 && inner.height() > 1.0 {
         p.add(Shape::gradient_rect(inner, Direction::TopDown, [from, to]));
@@ -144,10 +142,7 @@ pub fn paint_glow(p: &Painter, rect: Rect, radius: f32, color: Color32, layers: 
 
 /// Highlight line along the top edge of a card.
 pub fn paint_top_line(p: &Painter, rect: Rect, color: Color32, height: f32, radius: f32) {
-    let line = Rect::from_min_max(
-        rect.min,
-        pos2(rect.max.x, rect.min.y + height.max(1.0)),
-    );
+    let line = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + height.max(1.0)));
     p.rect_filled(line, radius, color);
 }
 
@@ -186,7 +181,12 @@ fn paint_control(p: &Painter, rect: Rect, base: Color32, glow: Option<Color32>, 
     } else {
         with_alpha(Color32::WHITE, 18)
     };
-    p.rect_stroke(rect, RADIUS_CONTROL, Stroke::new(1.0, stroke), StrokeKind::Middle);
+    p.rect_stroke(
+        rect,
+        RADIUS_CONTROL,
+        Stroke::new(1.0, stroke),
+        StrokeKind::Middle,
+    );
 }
 
 /// Flat, rounded button with gradient fill, hover light and accent halo.
@@ -206,13 +206,7 @@ pub fn button(
     } else {
         surface_hi(palette)
     };
-    paint_control(
-        ui.painter(),
-        rect,
-        base,
-        Some(accent_color),
-        hovered,
-    );
+    paint_control(ui.painter(), rect, base, Some(accent_color), hovered);
     let fg = if primary {
         lighten(accent_color, 0.92)
     } else {
@@ -248,7 +242,13 @@ pub fn button_enabled(
     let width = min_width.max(label.chars().count() as f32 * 8.8 + 42.0);
     let rect = button_rect(ui, width, 38.0);
     let base = darken(surface_hi(palette), 0.35);
-    paint_gradient(ui.painter(), rect, RADIUS_CONTROL, lighten(base, 0.05), base);
+    paint_gradient(
+        ui.painter(),
+        rect,
+        RADIUS_CONTROL,
+        lighten(base, 0.05),
+        base,
+    );
     ui.put(
         rect,
         egui::Button::new(
@@ -302,15 +302,15 @@ pub fn sized_button_response(
         ui.painter().rect_stroke(
             rect,
             RADIUS_CONTROL.min(height * 0.45),
-            Stroke::new(1.0, with_alpha(Color32::WHITE, if hovered { 40 } else { 16 })),
+            Stroke::new(
+                1.0,
+                with_alpha(Color32::WHITE, if hovered { 40 } else { 16 }),
+            ),
             StrokeKind::Middle,
         );
     } else if hovered {
-        ui.painter().rect_filled(
-            rect,
-            RADIUS_CONTROL,
-            with_alpha(Color32::WHITE, 14),
-        );
+        ui.painter()
+            .rect_filled(rect, RADIUS_CONTROL, with_alpha(Color32::WHITE, 14));
     }
     let text = RichText::new(label).color(fg).size(font_size);
     let text = if bold { text.strong() } else { text };
@@ -402,11 +402,7 @@ fn entry_styled(
             ui.visuals_mut().widgets.inactive.fg_stroke.color = fg;
             ui.add(
                 egui::TextEdit::singleline(value)
-                    .hint_text(
-                        RichText::new(hint)
-                            .color(faint(palette))
-                            .size(font_size),
-                    )
+                    .hint_text(RichText::new(hint).color(faint(palette)).size(font_size))
                     .frame(egui::Frame::NONE)
                     .desired_width(width.max(40.0))
                     .font(font),
@@ -415,14 +411,7 @@ fn entry_styled(
     let response = inner.response.union(inner.inner);
     if response.has_focus() {
         let halo = accent(palette);
-        paint_glow(
-            ui.painter(),
-            response.rect,
-            RADIUS_CONTROL,
-            halo,
-            3,
-            46,
-        );
+        paint_glow(ui.painter(), response.rect, RADIUS_CONTROL, halo, 3, 46);
         ui.painter().rect_stroke(
             response.rect,
             RADIUS_CONTROL,
@@ -447,16 +436,15 @@ pub fn label(
     size: f32,
     muted: bool,
 ) {
-    ui.label(RichText::new(text).color(text_color(palette, muted)).size(size));
+    ui.label(
+        RichText::new(text)
+            .color(text_color(palette, muted))
+            .size(size),
+    );
 }
 
 pub fn heading(ui: &mut Ui, palette: &BTreeMap<String, String>, text: &str) {
-    ui.label(
-        RichText::new(text)
-            .color(faint(palette))
-            .size(9.5)
-            .strong(),
-    );
+    ui.label(RichText::new(text).color(faint(palette)).size(9.5).strong());
 }
 
 /// Eyebrow label with an accent dot and a hairline rule, used by every card.
@@ -480,7 +468,8 @@ pub fn section_title(ui: &mut Ui, palette: &BTreeMap<String, String>, text: &str
         let left = ui.cursor().min.x + 10.0;
         let right = ui.available_rect_before_wrap().max.x;
         if right > left {
-            ui.painter().hline(left..=right, top + 7.0, Stroke::new(1.0, line));
+            ui.painter()
+                .hline(left..=right, top + 7.0, Stroke::new(1.0, line));
         }
     });
 }
@@ -560,10 +549,8 @@ pub fn card(
             }
 
             // Soft reflected light along the lower edge gives the glass a base.
-            let bottom = Rect::from_min_max(
-                pos2(card_rect.min.x, card_rect.max.y - 3.0),
-                card_rect.max,
-            );
+            let bottom =
+                Rect::from_min_max(pos2(card_rect.min.x, card_rect.max.y - 3.0), card_rect.max);
             paint_gradient(
                 &painter,
                 bottom,
@@ -689,18 +676,32 @@ pub fn badge(ui: &mut Ui, palette: &BTreeMap<String, String>, text: &str, tone: 
 }
 
 /// Track with a soft moving shimmer; `value` is expected in 0..=1.
-pub fn progress(ui: &mut Ui, palette: &BTreeMap<String, String>, value: f32, tone: &str, height: f32) {
-    let rect = ui.allocate_exact_size(
-        Vec2::new(ui.available_width().max(40.0), height),
-        egui::Sense::hover(),
-    ).0;
+pub fn progress(
+    ui: &mut Ui,
+    palette: &BTreeMap<String, String>,
+    value: f32,
+    tone: &str,
+    height: f32,
+) {
+    let rect = ui
+        .allocate_exact_size(
+            Vec2::new(ui.available_width().max(40.0), height),
+            egui::Sense::hover(),
+        )
+        .0;
     let track = darken(surface_hi(palette), 0.28);
     ui.painter().rect_filled(rect, height * 0.5, track);
     let fill_width = rect.width() * value.clamp(0.0, 1.0);
     if fill_width > 1.0 {
         let color = tone_color(palette, tone);
         let filled = Rect::from_min_size(rect.min, vec2(fill_width, rect.height()));
-        paint_gradient(ui.painter(), filled, height * 0.5, lighten(color, 0.18), color);
+        paint_gradient(
+            ui.painter(),
+            filled,
+            height * 0.5,
+            lighten(color, 0.18),
+            color,
+        );
         let shimmer = (now(ui) * 0.35).fract();
         let x = rect.min.x + shimmer * fill_width;
         ui.painter().rect_filled(
@@ -719,10 +720,12 @@ pub fn sparkline(
     color: Color32,
     height: f32,
 ) {
-    let rect = ui.allocate_exact_size(
-        Vec2::new(ui.available_width().max(40.0), height),
-        egui::Sense::hover(),
-    ).0;
+    let rect = ui
+        .allocate_exact_size(
+            Vec2::new(ui.available_width().max(40.0), height),
+            egui::Sense::hover(),
+        )
+        .0;
     if values.len() < 2 {
         return;
     }
@@ -786,12 +789,10 @@ pub fn checkbox(
     text: &str,
 ) -> bool {
     let fg = text_color(palette, false);
-    ui.add(
-        egui::Checkbox::new(
-            value,
-            RichText::new(text).color(fg).size(12.0),
-        )
-    )
+    ui.add(egui::Checkbox::new(
+        value,
+        RichText::new(text).color(fg).size(12.0),
+    ))
     .changed()
 }
 
@@ -803,8 +804,11 @@ pub fn slider(
     text: &str,
 ) -> bool {
     ui.add(
-        egui::Slider::new(value, range)
-            .text(RichText::new(text).color(text_color(palette, false)).size(12.0)),
+        egui::Slider::new(value, range).text(
+            RichText::new(text)
+                .color(text_color(palette, false))
+                .size(12.0),
+        ),
     )
     .changed()
 }
@@ -863,7 +867,8 @@ pub fn combo(
 pub fn separator(ui: &mut Ui, palette: &BTreeMap<String, String>) {
     let border = with_alpha(border(palette), 150);
     let rect = ui.available_rect_before_wrap();
-    ui.painter().hline(rect.x_range(), ui.cursor().top(), Stroke::new(1.0, border));
+    ui.painter()
+        .hline(rect.x_range(), ui.cursor().top(), Stroke::new(1.0, border));
     ui.add_space(8.0);
 }
 
@@ -942,11 +947,24 @@ pub fn reference_palette(
         out.insert(key.to_string(), value.to_string());
     }
     out.insert("ACCENT".into(), hex(accent));
-    out.insert("ACCENT_SOFT".into(), hex(mix(accent, color(REF_BG_PANEL), 0.72)));
+    out.insert(
+        "ACCENT_SOFT".into(),
+        hex(mix(accent, color(REF_BG_PANEL), 0.72)),
+    );
     if preserve_theme {
         for key in [
-            "BG", "SIDE", "SURFACE", "SURFACE_HI", "BORDER", "TEXT", "MUTED", "FAINT",
-            "SUCCESS", "WARN", "DANGER", "CYAN",
+            "BG",
+            "SIDE",
+            "SURFACE",
+            "SURFACE_HI",
+            "BORDER",
+            "TEXT",
+            "MUTED",
+            "FAINT",
+            "SUCCESS",
+            "WARN",
+            "DANGER",
+            "CYAN",
         ] {
             if let Some(value) = base.get(key) {
                 out.insert(key.to_string(), value.clone());
@@ -1054,14 +1072,10 @@ pub fn ref_compact_button_at(
     );
     ui.put(
         rect,
-        egui::Button::new(
-            RichText::new(label)
-                .color(color(REF_TEXT_SOFT))
-                .size(11.5),
-        )
-        .fill(Color32::TRANSPARENT)
-        .stroke(Stroke::NONE)
-        .corner_radius(8.0),
+        egui::Button::new(RichText::new(label).color(color(REF_TEXT_SOFT)).size(11.5))
+            .fill(Color32::TRANSPARENT)
+            .stroke(Stroke::NONE)
+            .corner_radius(8.0),
     )
     .clicked()
 }
@@ -1141,7 +1155,8 @@ pub fn ref_segment(
             vec2(cell - 4.0, 30.0),
         );
         if index == selected {
-            ui.painter().rect_filled(cell_rect, 6.0, with_alpha(accent, 38));
+            ui.painter()
+                .rect_filled(cell_rect, 6.0, with_alpha(accent, 38));
         }
         ui.painter().text(
             cell_rect.center(),
@@ -1155,7 +1170,11 @@ pub fn ref_segment(
             },
         );
         if ui
-            .interact(cell_rect, ui.scope_id().with((id, index)), egui::Sense::click())
+            .interact(
+                cell_rect,
+                ui.scope_id().with((id, index)),
+                egui::Sense::click(),
+            )
             .clicked()
         {
             clicked = Some(index);
@@ -1222,6 +1241,50 @@ pub fn ref_search(
     response
 }
 
+/// Fixed-size, animated toggle with a unique `id_source` for stable egui state.
+pub fn draw_toggle_switch(
+    ui: &mut egui::Ui,
+    id_source: impl std::hash::Hash + std::fmt::Debug,
+    checked: &mut bool,
+) -> egui::Response {
+    let desired_size = egui::vec2(40.0, 22.0);
+    let (rect, mut response) = ui.allocate_exact_size(desired_size, egui::Sense::click());
+    if response.clicked() {
+        *checked = !*checked;
+        response.mark_changed();
+    }
+
+    let id = ui.make_persistent_id(id_source);
+    let t = ui.ctx().animate_bool_with_time(id, *checked, 0.14);
+
+    if ui.is_rect_visible(rect) {
+        let bg_color = if *checked {
+            egui::Color32::from_rgb(214, 162, 84)
+        } else {
+            egui::Color32::from_rgb(46, 39, 31)
+        };
+        let border_color = egui::Color32::from_rgb(92, 76, 56);
+        let knob_color = egui::Color32::from_rgb(245, 240, 232);
+
+        let painter = ui.painter();
+        painter.rect(
+            rect,
+            11.0,
+            bg_color,
+            egui::Stroke::new(1.0, border_color),
+            egui::StrokeKind::Inside,
+        );
+
+        let radius = 8.0;
+        let min_x = rect.left() + 3.0 + radius;
+        let max_x = rect.right() - 3.0 - radius;
+        let knob_x = egui::lerp(min_x..=max_x, t);
+        painter.circle_filled(egui::pos2(knob_x, rect.center().y), radius, knob_color);
+    }
+
+    response
+}
+
 /// 36×20 toggle from `style.css`; the thumb slides when animations are on.
 pub fn ref_switch(ui: &mut Ui, value: &mut bool) -> bool {
     let rect = ui
@@ -1243,11 +1306,8 @@ pub fn ref_switch_at(ui: &mut Ui, rect: Rect, value: &mut bool) -> bool {
     } else {
         rect.min.x + 3.0
     };
-    ui.painter().circle_filled(
-        pos2(thumb_x, rect.center().y),
-        7.0,
-        Color32::from_gray(255),
-    );
+    ui.painter()
+        .circle_filled(pos2(thumb_x, rect.center().y), 7.0, Color32::from_gray(255));
     let id = ui
         .scope_id()
         .with(("ref_switch_at", rect.min.x as u32, rect.min.y as u32));

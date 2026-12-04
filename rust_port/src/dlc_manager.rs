@@ -41,7 +41,11 @@ impl DlcProgress {
 }
 
 pub fn page_url(game: &str) -> &'static str {
-    if game == "ats" { ATS_PAGE } else { ETS2_PAGE }
+    if game == "ats" {
+        ATS_PAGE
+    } else {
+        ETS2_PAGE
+    }
 }
 
 #[derive(Clone)]
@@ -60,7 +64,10 @@ fn capture(re: &Regex, text: &str) -> Option<String> {
 
 fn fetch_meta(game: &str, progress: &Arc<Mutex<DlcProgress>>) -> Result<DlcMeta, String> {
     let url = page_url(game);
-    progress.lock().unwrap().push(format!("Читаю страницу: {url}"));
+    progress
+        .lock()
+        .unwrap()
+        .push(format!("Читаю страницу: {url}"));
     let client = reqwest::blocking::Client::builder()
         .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64)")
         .build()
@@ -72,11 +79,8 @@ fn fetch_meta(game: &str, progress: &Arc<Mutex<DlcProgress>>) -> Result<DlcMeta,
         .text()
         .map_err(|e| e.to_string())?;
 
-    let file_id = capture(
-        &Regex::new(r#"data-file-id="(\d+)""#).unwrap(),
-        &html,
-    )
-    .ok_or("Не найден file-id вложенного архива")?;
+    let file_id = capture(&Regex::new(r#"data-file-id="(\d+)""#).unwrap(), &html)
+        .ok_or("Не найден file-id вложенного архива")?;
     let file_name = capture(&Regex::new(r#"data-name="([^"]+)""#).unwrap(), &html)
         .ok_or("Не найдено имя архива")?;
     let post_id = capture(&Regex::new(r#"data-post-id="(\d+)""#).unwrap(), &html)
@@ -100,7 +104,12 @@ fn fetch_meta(game: &str, progress: &Arc<Mutex<DlcProgress>>) -> Result<DlcMeta,
         p.push(format!("Актуальная версия: {version}"));
         p.push(format!("Файл: {file_name} ({file_id})"));
     }
-    Ok(DlcMeta { file_id, post_id, file_name, version })
+    Ok(DlcMeta {
+        file_id,
+        post_id,
+        file_name,
+        version,
+    })
 }
 
 fn api_link(
@@ -129,7 +138,10 @@ fn api_link(
 
     if let Some(wait) = response.get("wait_time").and_then(Value::as_u64) {
         if wait > 0 {
-            progress.lock().unwrap().push(format!("Ожидание ссылки: {wait} сек"));
+            progress
+                .lock()
+                .unwrap()
+                .push(format!("Ожидание ссылки: {wait} сек"));
             std::thread::sleep(std::time::Duration::from_secs(wait.min(120)));
             let hash = response
                 .get("lock_hash")
@@ -175,7 +187,10 @@ pub fn fallback_install_root(game: &str) -> Option<PathBuf> {
 pub fn install_root(exe: &Path) -> Option<PathBuf> {
     let parent = exe.parent()?;
     if parent.file_name().and_then(|n| n.to_str()) == Some("win_x64") {
-        parent.parent().and_then(|p| p.parent()).map(Path::to_path_buf)
+        parent
+            .parent()
+            .and_then(|p| p.parent())
+            .map(Path::to_path_buf)
     } else {
         Some(parent.to_path_buf())
     }
@@ -297,12 +312,11 @@ fn path_size(path: &Path) -> u64 {
 pub fn is_download_artifact(name: &str) -> bool {
     let lower = name.to_lowercase();
     let ours = lower.starts_with("ets2_dlc_maps_") || lower.starts_with("ats_dlc_maps_");
-    ours
-        && (lower.ends_with(".rar")
-            || lower.ends_with(".zip")
-            || lower.ends_with(".part")
-            || lower.ends_with(".rar.part")
-            || lower.ends_with(".torrent"))
+    ours && (lower.ends_with(".rar")
+        || lower.ends_with(".zip")
+        || lower.ends_with(".part")
+        || lower.ends_with(".rar.part")
+        || lower.ends_with(".torrent"))
 }
 
 fn cleanup_dir(dir: &Path, temp_dirs: bool, docs_artifacts: bool) -> (usize, u64) {
@@ -403,8 +417,11 @@ mod tests {
         let file_id = capture(&Regex::new(r#"data-file-id="(\d+)""#).unwrap(), html).unwrap();
         let file_name = capture(&Regex::new(r#"data-name="([^"]+)""#).unwrap(), html).unwrap();
         let post_id = capture(&Regex::new(r#"data-post-id="(\d+)""#).unwrap(), html).unwrap();
-        let version =
-            capture(&Regex::new(r"\[([0-9][0-9.]*[a-z]?)\s+STEAM\]").unwrap(), html).unwrap();
+        let version = capture(
+            &Regex::new(r"\[([0-9][0-9.]*[a-z]?)\s+STEAM\]").unwrap(),
+            html,
+        )
+        .unwrap();
         assert_eq!(file_id, "448839");
         assert_eq!(post_id, "1660372");
         assert_eq!(file_name, "ETS2_dlc_maps_1.62.3.2s.rar");

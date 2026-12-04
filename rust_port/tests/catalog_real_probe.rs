@@ -11,9 +11,9 @@
 //! * `ETS2MS_PROBE_SAVE` — decoded-from-binary save used for a single-model plan.
 
 use ets2_toolset::sii_binary;
-use regex::Regex;
 use ets2_toolset::truck_catalog::{self, TruckCatalog};
 use ets2_toolset::truck_purchase;
+use regex::Regex;
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs;
@@ -25,7 +25,9 @@ const ETS2_EXE: &str = r"C:\Program Files (x86)\Steam\steamapps\common\Euro Truc
 const ATS_SAVE: &str = r"C:\Users\Administrator\Documents\American Truck Simulator\profiles\4B6F6C6164696B\save\autosave\game.sii";
 
 fn probe_enabled() -> bool {
-    env::var("ETS2MS_PROBE_REAL").map(|value| value == "1").unwrap_or(false)
+    env::var("ETS2MS_PROBE_REAL")
+        .map(|value| value == "1")
+        .unwrap_or(false)
 }
 
 fn summary(definition: &truck_catalog::Definition) -> String {
@@ -51,7 +53,11 @@ fn summary(definition: &truck_catalog::Definition) -> String {
                 .values
                 .iter()
                 .filter_map(|(name, value)| {
-                    let index = name.strip_prefix(&prefix)?.strip_suffix(']')?.parse().ok()?;
+                    let index = name
+                        .strip_prefix(&prefix)?
+                        .strip_suffix(']')?
+                        .parse()
+                        .ok()?;
                     Some((index, value.clone()))
                 })
                 .collect();
@@ -84,13 +90,15 @@ fn probe_real_catalog_and_save() {
     }
     let game = env::var("ETS2MS_PROBE_GAME").unwrap_or_else(|_| "ats".to_string());
     let exe = PathBuf::from(
-        env::var("ETS2MS_PROBE_EXE").unwrap_or_else(|_| {
-            if game == "ets2" { ETS2_EXE } else { ATS_EXE }.to_string()
-        }),
+        env::var("ETS2MS_PROBE_EXE")
+            .unwrap_or_else(|_| if game == "ets2" { ETS2_EXE } else { ATS_EXE }.to_string()),
     );
     let started = Instant::now();
     let catalog = TruckCatalog::from_install(&game, &exe).expect("real catalog");
-    println!("CATALOG_LOAD_SECONDS {:.2}", started.elapsed().as_secs_f64());
+    println!(
+        "CATALOG_LOAD_SECONDS {:.2}",
+        started.elapsed().as_secs_f64()
+    );
     assert!(
         catalog.models.len() > 0 && catalog.defs.len() > 0,
         "real catalog must expose models and definitions"
@@ -114,7 +122,12 @@ fn probe_real_catalog_and_save() {
             .unwrap_or_else(|| "unknown".to_string())
     });
     let defs = catalog.defs_for_model(&model);
-    println!("MODEL {} data={:?} defs={}", model, catalog.models.get(&model), defs.len());
+    println!(
+        "MODEL {} data={:?} defs={}",
+        model,
+        catalog.models.get(&model),
+        defs.len()
+    );
     // A small sample is enough to prove definitions came from the install;
     // dumping thousands of lines made this probe needlessly slow.
     for definition in defs.iter().take(12) {
@@ -124,7 +137,8 @@ fn probe_real_catalog_and_save() {
         println!("DEF ... {} more", defs.len() - 12);
     }
 
-    let save = PathBuf::from(env::var("ETS2MS_PROBE_SAVE").unwrap_or_else(|_| ATS_SAVE.to_string()));
+    let save =
+        PathBuf::from(env::var("ETS2MS_PROBE_SAVE").unwrap_or_else(|_| ATS_SAVE.to_string()));
     if save.is_file() {
         let raw = fs::read(&save).expect("read save");
         let (text, kind) = sii_binary::decode_sii(&raw).expect("decode save");
@@ -140,9 +154,16 @@ fn probe_real_catalog_and_save() {
             .filter(|option| option.can_buy())
             .map(|option| option.model.as_str())
             .collect();
-        println!("INVENTORY options={} owned={} buyable={}", options.len(), owned.len(), buyable.len());
+        println!(
+            "INVENTORY options={} owned={} buyable={}",
+            options.len(),
+            owned.len(),
+            buyable.len()
+        );
         println!("OWNED {}", owned.join(" "));
-        let buy_all = env::var("ETS2MS_PROBE_ALL").map(|v| v == "1").unwrap_or(false);
+        let buy_all = env::var("ETS2MS_PROBE_ALL")
+            .map(|v| v == "1")
+            .unwrap_or(false);
         let wanted: BTreeSet<String> = [model.clone()].into_iter().collect();
         let wanted = if buy_all { None } else { Some(&wanted) };
         match truck_purchase::prepare_purchase(&text, &game, &catalog, wanted) {
@@ -155,8 +176,12 @@ fn probe_real_catalog_and_save() {
                 for added in &plan.report.added {
                     println!(
                         "ADDED model={} vehicle={} garage={} slot={} accessories={} upgrades={}",
-                        added.model, added.vehicle_id, added.garage, added.slot,
-                        added.accessories, added.upgrades
+                        added.model,
+                        added.vehicle_id,
+                        added.garage,
+                        added.slot,
+                        added.accessories,
+                        added.upgrades
                     );
                 }
                 // Show definitions fitted to each new vehicle in the plan.

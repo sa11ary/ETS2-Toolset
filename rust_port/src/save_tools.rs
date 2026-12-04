@@ -659,16 +659,12 @@ pub fn owned_driver_ids(content: &str) -> HashSet<String> {
 /// Python `read_skills()` falls back to a whole-text scan only for synthetic
 /// saves without an economy unit.  Missing keys stay at zero.
 pub fn read_skills(content: &str, keys: &[&str]) -> BTreeMap<String, i64> {
-    let mut result: BTreeMap<String, i64> = keys
-        .iter()
-        .map(|key| ((*key).to_string(), 0_i64))
-        .collect();
+    let mut result: BTreeMap<String, i64> =
+        keys.iter().map(|key| ((*key).to_string(), 0_i64)).collect();
     let lines = sii::lines(content);
     let from_block = |block: &str| -> BTreeMap<String, i64> {
         keys.iter()
-            .filter_map(|key| {
-                sii::scalar_int(block, key).map(|value| ((*key).to_string(), value))
-            })
+            .filter_map(|key| sii::scalar_int(block, key).map(|value| ((*key).to_string(), value)))
             .collect()
     };
     for unit in sii::parse_units(content) {
@@ -733,12 +729,21 @@ pub fn current_level(text: &str) -> i64 {
 }
 
 const IGNORED_CITY_PARTS: [&str; 10] = [
-    "company", "companies", "vehicle", "truck", "dealer", "ets2", "ats", "road", "garage",
+    "company",
+    "companies",
+    "vehicle",
+    "truck",
+    "dealer",
+    "ets2",
+    "ats",
+    "road",
+    "garage",
     "null",
 ];
 
 fn safe_token(value: &str) -> bool {
-    anchored(r"^[\w.]+$").is_match(value.trim())
+    let value = value.trim().trim_matches('"');
+    anchored(r"^[\w.]+$").is_match(value)
 }
 
 fn unique_values(values: Vec<String>) -> Vec<String> {
@@ -751,6 +756,11 @@ fn unique_values(values: Vec<String>) -> Vec<String> {
 
 fn city_names(content: &str) -> Vec<String> {
     let mut names = Vec::new();
+    for value in sii::array_values(content, "cities") {
+        if safe_token(&value) {
+            names.push(value.trim().trim_matches('"').to_string());
+        }
+    }
     for value in sii::array_values(content, "companies") {
         // Python drops ignored parts *before* taking the last one, so a value
         // like `company.volvo.las_vegas` still yields `las_vegas`.  Rejecting
@@ -759,19 +769,21 @@ fn city_names(content: &str) -> Vec<String> {
         let parts: Vec<&str> = value
             .trim()
             .split('.')
-            .filter(|part| !part.is_empty() && {
-                let lowered = part.to_lowercase();
-                !IGNORED_CITY_PARTS.contains(&lowered.as_str()) && lowered != "null"
+            .filter(|part| {
+                !part.is_empty() && {
+                    let lowered = part.to_lowercase();
+                    !IGNORED_CITY_PARTS.contains(&lowered.as_str()) && lowered != "null"
+                }
             })
             .collect();
         let keep = parts.last().copied().unwrap_or_default();
         if safe_token(keep) {
-            names.push(keep.trim().to_string());
+            names.push(keep.trim().trim_matches('"').to_string());
         }
     }
     for value in sii::array_values(content, "visited_cities") {
         if safe_token(&value) {
-            names.push(value.trim().to_string());
+            names.push(value.trim().trim_matches('"').to_string());
         }
     }
     unique_values(names)
@@ -812,7 +824,8 @@ pub fn unlock_cities(content: &str, enabled: bool) -> (String, usize) {
         .map(|name| counts.get(name).copied().unwrap_or(1).to_string())
         .collect();
     let (content, a) = sii::replace_array_with_count(content, "visited_cities", &names);
-    let (content, b) = sii::replace_array_with_count(&content, "visited_cities_count", &count_values);
+    let (content, b) =
+        sii::replace_array_with_count(&content, "visited_cities_count", &count_values);
     (content, a + b)
 }
 
@@ -838,7 +851,20 @@ pub fn unlock_recruitments(content: &str, enabled: bool) -> (String, usize) {
         Vec::new()
     };
     let values = if enabled { &values[..] } else { &empty[..] };
-    sii::replace_array_with_count(content, "unlocked_recruitments", values)
+    let mut merged = Vec::new();
+    let mut seen = HashSet::new();
+    let existing = if enabled {
+        sii::array_values(content, "unlocked_recruitments")
+    } else {
+        Vec::new()
+    };
+    for value in values.iter().cloned().chain(existing) {
+        let value = value.trim().trim_matches('"').to_string();
+        if safe_token(&value) && seen.insert(value.clone()) {
+            merged.push(value);
+        }
+    }
+    sii::replace_array_with_count(content, "unlocked_recruitments", &merged)
 }
 
 /// Numeric discovery hashes from the `discovered_items` array.

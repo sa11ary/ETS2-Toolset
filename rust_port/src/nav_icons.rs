@@ -14,7 +14,6 @@ pub enum NavIcon {
     Repair,
     Trailers,
     Plugins,
-    Tuner,
     Alt,
     BuyShop,
     Graphics,
@@ -67,7 +66,6 @@ impl NavIcon {
             Self::Repair => ctx.repair(),
             Self::Trailers => ctx.trailers(),
             Self::Plugins => ctx.plugins(),
-            Self::Tuner => ctx.tuner(),
             Self::Alt => ctx.alt(),
             Self::BuyShop => ctx.buy_shop(),
             Self::Graphics => ctx.graphics(),
@@ -200,31 +198,6 @@ impl IconCtx<'_> {
         self.line(6.5, 10.5, 4.0, 10.5);
     }
 
-    /// Five-point tuner star.
-    fn tuner(&self) {
-        let mut outer = Vec::new();
-        let mut inner = Vec::new();
-        for index in 0..10 {
-            let angle = -std::f32::consts::FRAC_PI_2 + index as f32 * std::f32::consts::PI / 5.0;
-            let radius = if index % 2 == 0 { 8.2 } else { 3.6 };
-            let point = (
-                10.0 + angle.cos() * radius,
-                10.4 + angle.sin() * radius,
-            );
-            if index % 2 == 0 {
-                outer.push(point);
-            } else {
-                inner.push(point);
-            }
-        }
-        for (index, point) in outer.iter().enumerate() {
-            let next = inner[index];
-            let previous = inner[(index + inner.len() - 1) % inner.len()];
-            self.line(previous.0, previous.1, point.0, point.1);
-            self.line(point.0, point.1, next.0, next.1);
-        }
-    }
-
     /// Compact car silhouette with two wheels.
     fn alt(&self) {
         self.polyline(&[
@@ -316,7 +289,15 @@ impl IconCtx<'_> {
     }
 
     fn sound(&self) {
-        self.polyline(&[(3.0, 8.0), (6.5, 8.0), (10.5, 4.5), (10.5, 15.5), (6.5, 12.0), (3.0, 12.0), (3.0, 8.0)]);
+        self.polyline(&[
+            (3.0, 8.0),
+            (6.5, 8.0),
+            (10.5, 4.5),
+            (10.5, 15.5),
+            (6.5, 12.0),
+            (3.0, 12.0),
+            (3.0, 8.0),
+        ]);
         self.circle(13.5, 10.0, 3.8, false);
         self.circle(13.5, 10.0, 1.4, false);
     }
@@ -381,7 +362,14 @@ impl IconCtx<'_> {
     }
 
     fn save(&self) {
-        self.polyline(&[(3.0, 3.0), (14.0, 3.0), (17.0, 6.0), (17.0, 17.0), (3.0, 17.0), (3.0, 3.0)]);
+        self.polyline(&[
+            (3.0, 3.0),
+            (14.0, 3.0),
+            (17.0, 6.0),
+            (17.0, 17.0),
+            (3.0, 17.0),
+            (3.0, 3.0),
+        ]);
         self.rect(6.5, 3.0, 14.0, 9.0, false);
         self.rect(6.5, 11.0, 14.5, 17.0, false);
     }
@@ -409,7 +397,14 @@ impl IconCtx<'_> {
     }
 
     fn pulse(&self) {
-        self.polyline(&[(2.0, 10.0), (6.0, 10.0), (8.5, 4.0), (11.5, 16.0), (14.0, 10.0), (18.0, 10.0)]);
+        self.polyline(&[
+            (2.0, 10.0),
+            (6.0, 10.0),
+            (8.5, 4.0),
+            (11.5, 16.0),
+            (14.0, 10.0),
+            (18.0, 10.0),
+        ]);
     }
 
     fn steam(&self) {

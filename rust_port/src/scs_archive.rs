@@ -917,7 +917,9 @@ mod tests {
         // stream with dynamic Huffman blocks, produced here by flate2 itself.
         let data = "SCS# def/vehicle/truck/data.sii \u{0042}\n".repeat(4096);
         let mut encoder = ZlibEncoder::new(Vec::new(), Compression::default());
-        encoder.write_all(data.as_bytes()).expect("encode zlib stream");
+        encoder
+            .write_all(data.as_bytes())
+            .expect("encode zlib stream");
         let compressed = encoder.finish().expect("finish zlib stream");
         assert!(compressed.len() < data.len(), "stream did not compress");
         assert_eq!(inflate_zlib(&compressed).unwrap(), data.as_bytes());

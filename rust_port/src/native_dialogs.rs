@@ -20,14 +20,14 @@ mod win32 {
     use windows_sys::Win32::System::Com::{CoInitialize, CoTaskMemFree, CoUninitialize};
     use windows_sys::Win32::System::Diagnostics::Debug::MessageBeep;
     use windows_sys::Win32::UI::Controls::Dialogs::{
-        ChooseColorW, GetOpenFileNameW, GetSaveFileNameW, CHOOSECOLORW, OPENFILENAMEW, CC_ANYCOLOR,
-        CC_RGBINIT, OFN_ALLOWMULTISELECT, OFN_EXPLORER, OFN_FILEMUSTEXIST, OFN_HIDEREADONLY,
-        OFN_NOCHANGEDIR, OFN_OVERWRITEPROMPT, OFN_PATHMUSTEXIST,
+        ChooseColorW, GetOpenFileNameW, GetSaveFileNameW, CC_ANYCOLOR, CC_RGBINIT, CHOOSECOLORW,
+        OFN_ALLOWMULTISELECT, OFN_EXPLORER, OFN_FILEMUSTEXIST, OFN_HIDEREADONLY, OFN_NOCHANGEDIR,
+        OFN_OVERWRITEPROMPT, OFN_PATHMUSTEXIST, OPENFILENAMEW,
     };
     use windows_sys::Win32::UI::Input::KeyboardAndMouse::GetAsyncKeyState;
     use windows_sys::Win32::UI::Shell::{
-        SHBrowseForFolderW, SHGetPathFromIDListW, ShellExecuteW, BROWSEINFOW, BIF_EDITBOX,
-        BIF_NEWDIALOGSTYLE, BIF_RETURNONLYFSDIRS, BFFM_INITIALIZED, BFFM_SETSELECTIONW,
+        SHBrowseForFolderW, SHGetPathFromIDListW, ShellExecuteW, BFFM_INITIALIZED,
+        BFFM_SETSELECTIONW, BIF_EDITBOX, BIF_NEWDIALOGSTYLE, BIF_RETURNONLYFSDIRS, BROWSEINFOW,
     };
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         MessageBoxW, SendMessageW, IDYES, MB_ICONERROR, MB_ICONINFORMATION, MB_ICONQUESTION,
@@ -442,7 +442,13 @@ mod win32 {
             .encode_wide()
             .chain(std::iter::once(0))
             .collect();
-        unsafe { MoveFileExW(from_wide.as_ptr(), to_wide.as_ptr(), MOVEFILE_REPLACE_EXISTING) != 0 }
+        unsafe {
+            MoveFileExW(
+                from_wide.as_ptr(),
+                to_wide.as_ptr(),
+                MOVEFILE_REPLACE_EXISTING,
+            ) != 0
+        }
     }
 
     /// Play a standard system sound: 0 = information, 1 = warning, 2 = error.
@@ -520,7 +526,10 @@ mod win32 {
 
         #[test]
         fn converts_plain_pattern_filter() {
-            assert_eq!(filter_pairs("*.json"), vec![("*.json".into(), "*.json".into())]);
+            assert_eq!(
+                filter_pairs("*.json"),
+                vec![("*.json".into(), "*.json".into())]
+            );
             let expected = wide(&["*.json", "*.json"]);
             assert_eq!(filter_to_wide("*.json"), expected);
         }
@@ -607,20 +616,12 @@ mod fallback {
     }
 
     /// Single-file open dialog (unavailable off Windows).
-    pub fn pick_open_file(
-        _title: &str,
-        _filter: &str,
-        _initial: Option<&str>,
-    ) -> Option<String> {
+    pub fn pick_open_file(_title: &str, _filter: &str, _initial: Option<&str>) -> Option<String> {
         None
     }
 
     /// Multi-file open dialog (unavailable off Windows).
-    pub fn pick_open_files(
-        _title: &str,
-        _filter: &str,
-        _initial: Option<&str>,
-    ) -> Vec<String> {
+    pub fn pick_open_files(_title: &str, _filter: &str, _initial: Option<&str>) -> Vec<String> {
         Vec::new()
     }
 
@@ -670,12 +671,12 @@ mod fallback {
 
 #[cfg(windows)]
 pub use win32::{
-    atomic_replace, async_key_down, confirm, message_beep, open_url, open_url_result, pick_color,
+    async_key_down, atomic_replace, confirm, message_beep, open_url, open_url_result, pick_color,
     pick_folder, pick_open_file, pick_open_files, pick_save_file,
 };
 
 #[cfg(not(windows))]
 pub use fallback::{
-    atomic_replace, async_key_down, confirm, message_beep, open_url, open_url_result, pick_color,
+    async_key_down, atomic_replace, confirm, message_beep, open_url, open_url_result, pick_color,
     pick_folder, pick_open_file, pick_open_files, pick_save_file,
 };

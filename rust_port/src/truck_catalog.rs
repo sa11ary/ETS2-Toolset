@@ -280,10 +280,7 @@ impl TruckCatalog {
         let mut grouped: BTreeMap<PathBuf, Vec<String>> = BTreeMap::new();
         for path in needed {
             if let Some(archive_path) = archive_of.get(&path) {
-                grouped
-                    .entry(archive_path.clone())
-                    .or_default()
-                    .push(path);
+                grouped.entry(archive_path.clone()).or_default().push(path);
             }
         }
         let mut preview_texts: HashMap<String, String> = HashMap::new();
@@ -371,7 +368,8 @@ static MODEL_RE: OnceLock<Regex> = OnceLock::new();
 static PREVIEW_RE: OnceLock<Regex> = OnceLock::new();
 
 fn model_re() -> &'static Regex {
-    MODEL_RE.get_or_init(|| Regex::new(r"^def/vehicle/truck/([^/]+)/data\.sii$").expect("model regex"))
+    MODEL_RE
+        .get_or_init(|| Regex::new(r"^def/vehicle/truck/([^/]+)/data\.sii$").expect("model regex"))
 }
 
 fn preview_re() -> &'static Regex {
@@ -484,34 +482,35 @@ fn expand_includes(
         return text.to_string();
     }
     let directory = path.rsplit_once('/').map(|(head, _)| head).unwrap_or("");
-    include_re().replace_all(text, |captures: &regex::Captures| {
-        let name = captures
-            .get(1)
-            .map(|m| m.as_str())
-            .unwrap_or("")
-            .trim_start_matches('/');
-        let mut candidates = Vec::new();
-        if !name.starts_with("def/") {
-            candidates.push(normalize_posix(&format!("{}/{}", directory, name)));
-        }
-        candidates.push(name.to_string());
-        for candidate in candidates {
-            if !paths.contains(&candidate) {
-                continue;
+    include_re()
+        .replace_all(text, |captures: &regex::Captures| {
+            let name = captures
+                .get(1)
+                .map(|m| m.as_str())
+                .unwrap_or("")
+                .trim_start_matches('/');
+            let mut candidates = Vec::new();
+            if !name.starts_with("def/") {
+                candidates.push(normalize_posix(&format!("{}/{}", directory, name)));
             }
-            let raw = match archive.read(&candidate) {
-                Ok(raw) => raw,
-                Err(_) => continue,
-            };
-            let child = match decode_definition(&raw) {
-                Some(child) => child,
-                None => continue,
-            };
-            return expand_includes(&child, &candidate, archive, paths, depth + 1);
-        }
-        String::new()
-    })
-    .into_owned()
+            candidates.push(name.to_string());
+            for candidate in candidates {
+                if !paths.contains(&candidate) {
+                    continue;
+                }
+                let raw = match archive.read(&candidate) {
+                    Ok(raw) => raw,
+                    Err(_) => continue,
+                };
+                let child = match decode_definition(&raw) {
+                    Some(child) => child,
+                    None => continue,
+                };
+                return expand_includes(&child, &candidate, archive, paths, depth + 1);
+            }
+            String::new()
+        })
+        .into_owned()
 }
 
 static DEF_HEADER_RE: OnceLock<Regex> = OnceLock::new();
@@ -1057,9 +1056,8 @@ fn accessory_ref_re() -> &'static Regex {
 }
 
 fn data_path_re() -> &'static Regex {
-    DATA_PATH_RE.get_or_init(|| {
-        Regex::new(r#"data_path[ \t]*:[ \t]*"([^"]+)""#).expect("data_path regex")
-    })
+    DATA_PATH_RE
+        .get_or_init(|| Regex::new(r#"data_path[ \t]*:[ \t]*"([^"]+)""#).expect("data_path regex"))
 }
 
 fn preview_items(catalog: &TruckCatalog, model: &str) -> Option<Vec<PreviewItem>> {
@@ -1311,7 +1309,7 @@ mod tests {
             models: HashMap::new(),
             previews: HashMap::new(),
             paths: HashSet::new(),
-        cache_version: 0,
+            cache_version: 0,
         };
         let data_path = format!("def/vehicle/truck/{}/data.sii", model);
         for def in defs {
@@ -1365,7 +1363,7 @@ mod tests {
             models: HashMap::from([(model.to_string(), data_path.to_string())]),
             previews: HashMap::new(),
             paths: HashSet::new(),
-        cache_version: 0,
+            cache_version: 0,
         };
         // No base definition at all.
         assert!(choose_best_accessories(&catalog, model).is_empty());
@@ -1874,8 +1872,14 @@ mod tests {
 
     #[test]
     fn wildcard_patterns_match_python_regex_semantics() {
-        assert!(super::pattern_matches("*.standard.fdisc", "front_hub_01.standard.fdisc"));
-        assert!(!super::pattern_matches("*.standard.fdisc", "front_hub_01.custom.fdisc"));
+        assert!(super::pattern_matches(
+            "*.standard.fdisc",
+            "front_hub_01.standard.fdisc"
+        ));
+        assert!(!super::pattern_matches(
+            "*.standard.fdisc",
+            "front_hub_01.custom.fdisc"
+        ));
         assert!(super::pattern_matches("s72_*_rr", "s72_x_rr"));
         assert!(super::pattern_matches("s72_*_rr", "s72_xt_rr"));
         assert!(!super::pattern_matches("s72_*_rr", "s72_xt_std"));

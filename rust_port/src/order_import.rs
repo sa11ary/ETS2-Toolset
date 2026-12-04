@@ -347,7 +347,12 @@ fn write_ocr_script() -> Result<PathBuf, String> {
         .duration_since(UNIX_EPOCH)
         .map(|value| value.as_nanos())
         .unwrap_or(0);
-    let path = dir.join(format!("ocr_lines_{}_{}_{}.ps1", std::process::id(), timestamp, nonce));
+    let path = dir.join(format!(
+        "ocr_lines_{}_{}_{}.ps1",
+        std::process::id(),
+        timestamp,
+        nonce
+    ));
     fs::write(&path, OCR_SCRIPT).map_err(|_| "ocr_lines.ps1 не найден".to_string())?;
     Ok(path)
 }
@@ -359,8 +364,7 @@ fn readability(text: &str) -> i32 {
     }
     let mut score = 0i32;
     for ch in text.chars() {
-        let letter = ch.is_ascii_alphabetic()
-            || matches!(ch, 'А'..='Я' | 'а'..='я' | 'Ё' | 'ё');
+        let letter = ch.is_ascii_alphabetic() || matches!(ch, 'А'..='Я' | 'а'..='я' | 'Ё' | 'ё');
         if letter {
             score += 1;
         }
@@ -535,7 +539,8 @@ fn find_longest_match(
                 if j >= bhi {
                     break;
                 }
-                let k = j.checked_sub(1)
+                let k = j
+                    .checked_sub(1)
                     .and_then(|previous| j2len.get(&previous))
                     .copied()
                     .unwrap_or(0)
@@ -567,7 +572,11 @@ fn find_longest_match(
     {
         best_size += 1;
     }
-    while best_i > alo && best_j > blo && bjunk.contains(&b[best_j - 1]) && a[best_i - 1] == b[best_j - 1] {
+    while best_i > alo
+        && best_j > blo
+        && bjunk.contains(&b[best_j - 1])
+        && a[best_i - 1] == b[best_j - 1]
+    {
         best_i -= 1;
         best_j -= 1;
         best_size += 1;

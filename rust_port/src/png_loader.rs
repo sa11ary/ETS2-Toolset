@@ -51,12 +51,8 @@ pub fn decode_png(bytes: &[u8]) -> Result<DecodedImage, String> {
     let mut compressed = Vec::new();
 
     while pos + 12 <= bytes.len() {
-        let len = u32::from_be_bytes([
-            bytes[pos],
-            bytes[pos + 1],
-            bytes[pos + 2],
-            bytes[pos + 3],
-        ]) as usize;
+        let len = u32::from_be_bytes([bytes[pos], bytes[pos + 1], bytes[pos + 2], bytes[pos + 3]])
+            as usize;
         let kind = &bytes[pos + 4..pos + 8];
         let data_start = pos + 8;
         let data_end = data_start
@@ -192,9 +188,8 @@ impl ImageLoader for PngImageLoader {
 
     fn load(&self, ctx: &Context, uri: &str, _size_hint: egui::load::SizeHint) -> ImageLoadResult {
         let bare = uri.split('?').next().unwrap_or(uri).to_ascii_lowercase();
-        let is_picture = bare.ends_with(".png")
-            || bare.ends_with(".jpg")
-            || bare.ends_with(".jpeg");
+        let is_picture =
+            bare.ends_with(".png") || bare.ends_with(".jpg") || bare.ends_with(".jpeg");
         let is_mod_icon = bare.starts_with("bytes://mod/");
         if !is_picture && !is_mod_icon {
             return Err(LoadError::NotSupported);
@@ -292,11 +287,7 @@ mod tests {
     fn decodes_every_bundled_image() {
         let cases: [(&[u8], u32, u32); 7] = [
             (include_bytes!("../../assets/app_icon.png"), 256, 256),
-            (
-                include_bytes!("../../assets/easter_4308_big.png"),
-                322,
-                700,
-            ),
+            (include_bytes!("../../assets/easter_4308_big.png"), 322, 700),
             (
                 include_bytes!("../../assets/easter_4308_preview.png"),
                 320,

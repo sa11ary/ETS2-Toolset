@@ -30,8 +30,8 @@ use crate::ctk;
 use crate::dlc_manager;
 use crate::game_features::{self, FEATURES};
 use crate::mod_order;
-use crate::nav_icons::NavIcon;
 use crate::native_dialogs;
+use crate::nav_icons::NavIcon;
 use crate::order_history::OrderHistory;
 use crate::paths;
 use crate::plugin_manager::GamePlugin;
@@ -62,13 +62,7 @@ fn hide_console(command: &mut Command) {
 #[cfg(not(windows))]
 fn hide_console(_command: &mut Command) {}
 const APP_VERSION: &str = "1.1.0";
-const HOTKEY_PRESETS: [&str; 5] = [
-    "ctrl+f1",
-    "ctrl+f2",
-    "alt+r",
-    "ctrl+shift+r",
-    "ctrl+alt+r",
-];
+const HOTKEY_PRESETS: [&str; 5] = ["ctrl+f1", "ctrl+f2", "alt+r", "ctrl+shift+r", "ctrl+alt+r"];
 
 fn hotkey_preset_index(value: &str) -> u8 {
     HOTKEY_PRESETS
@@ -78,7 +72,9 @@ fn hotkey_preset_index(value: &str) -> u8 {
 }
 
 fn custom_cities_file() -> PathBuf {
-    home_documents().join(".ets2_toolset").join("route_cities.json")
+    home_documents()
+        .join(".ets2_toolset")
+        .join("route_cities.json")
 }
 
 fn read_custom_cities() -> Option<Vec<String>> {
@@ -120,8 +116,7 @@ fn toast_slide(elapsed_ms: u64, lifetime_ms: u64, animations: bool) -> f32 {
     } else if elapsed_ms < lifetime_ms {
         1.0
     } else {
-        (1.0 - ease_in_cubic(((elapsed_ms - lifetime_ms).min(260)) as f32 / 260.0))
-            .clamp(0.0, 1.0)
+        (1.0 - ease_in_cubic(((elapsed_ms - lifetime_ms).min(260)) as f32 / 260.0)).clamp(0.0, 1.0)
     }
 }
 
@@ -176,7 +171,10 @@ fn toast_text_rows(ctx: &egui::Context, text: &str, size: f32, width: f32) -> us
             ..Default::default()
         },
     );
-    ctx.fonts_mut(|fonts| fonts.layout_job(job)).rows.len().max(1)
+    ctx.fonts_mut(|fonts| fonts.layout_job(job))
+        .rows
+        .len()
+        .max(1)
 }
 
 /// Outer toast height for the actual message: one title row plus every wrapped
@@ -244,7 +242,7 @@ struct TabDef {
     subtitle: &'static str,
 }
 
-const TABS: [TabDef; 10] = [
+const TABS: [TabDef; 9] = [
     TabDef {
         key: "mods",
         icon: NavIcon::Mods,
@@ -272,13 +270,6 @@ const TABS: [TabDef; 10] = [
         label: "Плагины",
         title: "Плагины",
         subtitle: "DLL-плагины игры: включить, выключить или скрыть из списка",
-    },
-    TabDef {
-        key: "tuner",
-        icon: NavIcon::Tuner,
-        label: "Фуры",
-        title: "Фуры",
-        subtitle: "Деньги, навыки, города и обслуживание грузовиков",
     },
     TabDef {
         key: "alt",
@@ -1017,13 +1008,14 @@ impl ToolsetApp {
             .unwrap_or(1.0)
             .clamp(0.5, 2.5);
         cc.egui_ctx.set_pixels_per_point(wanted_scale as f32);
-        cc.egui_ctx.send_viewport_cmd(egui::ViewportCommand::WindowLevel(
-            if Self::pref_bool(&prefs, "always_on_top") {
-                egui::WindowLevel::AlwaysOnTop
-            } else {
-                egui::WindowLevel::Normal
-            },
-        ));
+        cc.egui_ctx
+            .send_viewport_cmd(egui::ViewportCommand::WindowLevel(
+                if Self::pref_bool(&prefs, "always_on_top") {
+                    egui::WindowLevel::AlwaysOnTop
+                } else {
+                    egui::WindowLevel::Normal
+                },
+            ));
 
         let str_field = |key: &str| -> String {
             settings
@@ -1312,7 +1304,10 @@ impl ToolsetApp {
         obj.insert("config_path".into(), json!(self.config_path));
         obj.insert("profile_path".into(), json!(self.profile_path));
         obj.insert("launch_args".into(), json!(self.launch_args));
-        obj.insert("game_exe_path_ets2".into(), json!(self.game_exe_ets2.trim()));
+        obj.insert(
+            "game_exe_path_ets2".into(),
+            json!(self.game_exe_ets2.trim()),
+        );
         obj.insert("game_exe_path_ats".into(), json!(self.game_exe_ats.trim()));
         obj.insert(
             "game_exe_path".into(),
@@ -1353,9 +1348,7 @@ impl ToolsetApp {
         }
         let temp = path.with_extension("json.tmp");
         if let Ok(text) = serde_json::to_string_pretty(&self.settings) {
-            if fs::write(&temp, text).is_ok()
-                && native_dialogs::atomic_replace(&temp, &path)
-            {
+            if fs::write(&temp, text).is_ok() && native_dialogs::atomic_replace(&temp, &path) {
                 return;
             }
             let _ = fs::remove_file(&temp);
@@ -1368,8 +1361,7 @@ impl ToolsetApp {
             native_dialogs::message_beep(kind.beep());
         }
         let now = Instant::now();
-        let animations =
-            self.animations_enabled && !Self::pref_bool(&self.prefs, "reduce_motion");
+        let animations = self.animations_enabled && !Self::pref_bool(&self.prefs, "reduce_motion");
         self.toast = Some(Toast {
             title: title.into(),
             message: message.into(),
@@ -1703,11 +1695,7 @@ impl ToolsetApp {
                 }
                 if toast && self.map_details_toast {
                     self.map_details_toast = false;
-                    self.toast(
-                        "Карта: детали",
-                        text.replace('\n', " "),
-                        ToastKind::Info,
-                    );
+                    self.toast("Карта: детали", text.replace('\n', " "), ToastKind::Info);
                 }
             }
             HeavyResult::MapUnlocked {
@@ -2406,11 +2394,9 @@ impl ToolsetApp {
             "Профиль {}|*.sii|Все файлы|*.*",
             if self.game == "ats" { "ATS" } else { "ETS2" }
         );
-        let Some(path) = native_dialogs::pick_open_file(
-            "Чужой profile.sii с нужным порядком",
-            &filter,
-            None,
-        ) else {
+        let Some(path) =
+            native_dialogs::pick_open_file("Чужой profile.sii с нужным порядком", &filter, None)
+        else {
             self.toast("Импорт отменён", "Файл профиля не выбран", ToastKind::Info);
             return;
         };
@@ -2486,10 +2472,7 @@ impl ToolsetApp {
             )
         } else {
             (
-                names
-                    .iter()
-                    .map(|name| (name.clone(), None, 0.0))
-                    .collect(),
+                names.iter().map(|name| (name.clone(), None, 0.0)).collect(),
                 names.clone(),
             )
         };
@@ -2617,7 +2600,11 @@ impl ToolsetApp {
             return;
         };
         let Some(path) = mod_delete_path(&row, &self.steam_path, &self.game) else {
-            self.toast("Мод не найден", "Файл уже отсутствует на диске", ToastKind::Warn);
+            self.toast(
+                "Мод не найден",
+                "Файл уже отсутствует на диске",
+                ToastKind::Warn,
+            );
             return;
         };
         let root = if row.is_workshop {
@@ -2626,7 +2613,11 @@ impl ToolsetApp {
             PathBuf::from(&self.docs_path).join("mod")
         };
         if root.as_os_str().is_empty() || !path.starts_with(&root) {
-            self.toast("Отменено", "Путь мода вне разрешённой папки", ToastKind::Error);
+            self.toast(
+                "Отменено",
+                "Путь мода вне разрешённой папки",
+                ToastKind::Error,
+            );
             return;
         }
         let removed = if path.is_dir() {
@@ -2810,11 +2801,7 @@ impl ToolsetApp {
         let scope = feature.scope;
         let path = if scope == "config" {
             if self.docs_path.is_empty() {
-                self.toast(
-                    "Путь не найден",
-                    "Укажите папку игры",
-                    ToastKind::Warn,
-                );
+                self.toast("Путь не найден", "Укажите папку игры", ToastKind::Warn);
                 return;
             }
             let path = self.python_config_path();
@@ -2958,7 +2945,9 @@ impl ToolsetApp {
             );
             return;
         }
-        self.apply_save_edit("Уровень", move |text| save_tools::set_level(text, level));
+        self.apply_save_edit("Уровень", move |text| {
+            save_tools::set_level(text, level)
+        });
     }
 
     /// Python `_t_edit`: guard on a loaded save, honour `confirm_edits`, then
@@ -3099,7 +3088,9 @@ impl ToolsetApp {
 
     /// Python `_t_max_level`.
     fn t_max_level(&mut self) {
-        self.apply_save_edit("Уровень 100", |text| save_tools::set_level(text, 100));
+        self.apply_save_edit("Уровень 100", |text| {
+            save_tools::set_level(text, 100)
+        });
     }
 
     /// Python `_t_cities`: direct save unlock, not a discovery-only stub.
@@ -3118,9 +3109,10 @@ impl ToolsetApp {
 
     /// Python `_t_recruits`.
     fn t_recruits(&mut self) {
-        self.apply_save_edit("Кадровые агентства открыты", |text| {
-            save_tools::unlock_recruitments(text, true)
-        });
+        self.apply_save_edit(
+            "Кадровые агентства открыты",
+            |text| save_tools::unlock_recruitments(text, true),
+        );
     }
 
     /// Python `_t_garages`: exact guards before touching the save.
@@ -3146,7 +3138,9 @@ impl ToolsetApp {
             );
             return;
         }
-        self.apply_save_edit("Гаражи открыты", |text| save_tools::unlock_garages(text));
+        self.apply_save_edit("Гаражи открыты", |text| {
+            save_tools::unlock_garages(text)
+        });
     }
 
     fn t_garages_upgrade(&mut self) {
@@ -3302,7 +3296,11 @@ impl ToolsetApp {
     /// Python `_t_vehicle_mode`: the same guarded `_t_edit` path, with the
     /// game-specific mode and the exact `Режим: {label}` title.
     fn t_vehicle_mode(&mut self, key: &str) {
-        let mode = if key == "alt" { self.alt_mode() } else { "truck" };
+        let mode = if key == "alt" {
+            self.alt_mode()
+        } else {
+            "truck"
+        };
         if mode.is_empty() {
             self.toast(
                 "Недоступно",
@@ -3387,8 +3385,12 @@ impl ToolsetApp {
                 targets.insert(key.to_string(), save_tools::MAX_SKILL);
             }
         }
-        let (level, merged) =
-            save_tools::character_preset_values(&self.save_text, level_target, Some(&targets), adr_target);
+        let (level, merged) = save_tools::character_preset_values(
+            &self.save_text,
+            level_target,
+            Some(&targets),
+            adr_target,
+        );
         let values: HashMap<String, i64> = merged.into_iter().collect();
         let ids = save_tools::owned_driver_ids(&self.save_text);
         let title = format!("Пресет «{name}»");
@@ -3416,7 +3418,9 @@ impl ToolsetApp {
             );
             return;
         }
-        self.apply_save_edit("Уровень", move |text| save_tools::set_level(text, level));
+        self.apply_save_edit("Уровень", move |text| {
+            save_tools::set_level(text, level)
+        });
     }
 
     fn edit_selected(&mut self, action: &str) {
@@ -3438,7 +3442,11 @@ impl ToolsetApp {
         }
         let action = action.to_string();
         if !matches!(action.as_str(), "repair" | "refuel" | "odometer" | "profit") {
-            self.toast("Ошибка", format!("Неизвестное действие «{action}»"), ToastKind::Error);
+            self.toast(
+                "Ошибка",
+                format!("Неизвестное действие «{action}»"),
+                ToastKind::Error,
+            );
             return;
         }
         let title = format!("Выбранная машина: {action}");
@@ -3457,19 +3465,11 @@ impl ToolsetApp {
         // graphics/FPS button appear to do nothing.
         let path = self.python_config_path();
         if self.docs_path.trim().is_empty() {
-            self.toast(
-                "Путь не найден",
-                "Укажите папку игры",
-                ToastKind::Warn,
-            );
+            self.toast("Путь не найден", "Укажите папку игры", ToastKind::Warn);
             return;
         }
         if !path.is_file() {
-            self.toast(
-                "Нет config.cfg",
-                "Запустите игру один раз",
-                ToastKind::Warn,
-            );
+            self.toast("Нет config.cfg", "Запустите игру один раз", ToastKind::Warn);
             return;
         }
         // Python `_apply_config_values()` writes the whole current entry map,
@@ -3544,13 +3544,11 @@ impl ToolsetApp {
 
     fn launch_game(&mut self) {
         // An explicit game EXE path takes priority over Steam auto-detection.
-        let explicit = PathBuf::from(
-            if self.game == "ats" {
-                self.game_exe_ats.trim()
-            } else {
-                self.game_exe_ets2.trim()
-            },
-        );
+        let explicit = PathBuf::from(if self.game == "ats" {
+            self.game_exe_ats.trim()
+        } else {
+            self.game_exe_ets2.trim()
+        });
         let exe = if explicit.is_file() {
             explicit
         } else {
@@ -3590,7 +3588,6 @@ impl ToolsetApp {
     }
 
     // ─── UI: shell ───────────────────────────────────────────────────────────
-
 
     fn ui_sidebar(&mut self, ui: &mut egui::Ui) {
         let p = self.palette.clone();
@@ -3716,7 +3713,10 @@ impl ToolsetApp {
         for (index, (key, label)) in [("ets2", "ETS2"), ("ats", "ATS")].into_iter().enumerate() {
             let half = width * 0.5;
             let cell = egui::Rect::from_min_size(
-                egui::pos2(segment.min.x + index as f32 * half + 3.0, segment.min.y + 3.0),
+                egui::pos2(
+                    segment.min.x + index as f32 * half + 3.0,
+                    segment.min.y + 3.0,
+                ),
                 egui::vec2(half - 6.0, 32.0),
             );
             let available = self.game_available.get(key).copied().unwrap_or(false);
@@ -3748,7 +3748,11 @@ impl ToolsetApp {
                 egui::FontId::new(11.5, egui::FontFamily::Proportional),
                 label_color,
             );
-            let response = ui.interact(cell, ui.scope_id().with(("platform", key)), egui::Sense::click());
+            let response = ui.interact(
+                cell,
+                ui.scope_id().with(("platform", key)),
+                egui::Sense::click(),
+            );
             if response.clicked() && available {
                 pending_game = Some(key);
             }
@@ -3870,7 +3874,11 @@ impl ToolsetApp {
                     ctk::with_alpha(text, 200),
                 );
             }
-            let response = ui.interact(row, ui.scope_id().with(("nav_tab", index)), egui::Sense::click());
+            let response = ui.interact(
+                row,
+                ui.scope_id().with(("nav_tab", index)),
+                egui::Sense::click(),
+            );
             if response.clicked() {
                 self.tab = index;
                 self.nav_changed = Instant::now();
@@ -3890,17 +3898,14 @@ impl ToolsetApp {
         );
         let halo = (16.0 + 20.0 * ctk::pulse(ui, 2.0)) as u8;
         ctk::paint_glow(&painter, indicator, 2.0, accent, 3, halo);
-        painter.rect_filled(
-            indicator,
-            1.5,
-            if accent_nav { accent } else { muted },
-        );
+        painter.rect_filled(indicator, 1.5, if accent_nav { accent } else { muted });
 
         // System status footer.
         let tone = accent;
         let status_color = if self.status.contains("Игра не найдена") {
             ctk::fill(&p, "DANGER", "#FF7A95")
-        } else if self.status.contains("игра не найдена") || self.status.contains("Путь не найден") {
+        } else if self.status.contains("игра не найдена") || self.status.contains("Путь не найден")
+        {
             ctk::fill(&p, "WARN", "#FFC94D")
         } else {
             ctk::fill(&p, "SUCCESS", "#34E0A8")
@@ -3924,12 +3929,22 @@ impl ToolsetApp {
                     egui::Stroke::new(1.0, ctk::with_alpha(edge, 190)),
                     egui::StrokeKind::Middle,
                 );
-                ctk::paint_top_line(&painter, card, ctk::with_alpha(status_color, 140), 2.0, 16.0);
+                ctk::paint_top_line(
+                    &painter,
+                    card,
+                    ctk::with_alpha(status_color, 140),
+                    2.0,
+                    16.0,
+                );
                 ui.horizontal(|ui| {
                     ui.add_space(2.0);
                     let dot = ui.cursor().min + egui::vec2(5.0, 7.0);
                     let breath = ctk::pulse(ui, 3.0);
-                    painter.circle_filled(dot, 5.0 + breath * 2.0, ctk::with_alpha(status_color, 55));
+                    painter.circle_filled(
+                        dot,
+                        5.0 + breath * 2.0,
+                        ctk::with_alpha(status_color, 55),
+                    );
                     painter.circle_filled(dot, 3.5, status_color);
                     ui.add_space(16.0);
                     ui.label(
@@ -3980,7 +3995,6 @@ impl ToolsetApp {
                 .size(8.0),
         );
     }
-
 
     fn ui_header(&mut self, ui: &mut egui::Ui) {
         let p = self.palette.clone();
@@ -4052,12 +4066,7 @@ impl ToolsetApp {
                             .strong(),
                     );
                     ui.add_space(8.0);
-                    ctk::badge(
-                        ui,
-                        &p,
-                        &self.game_label(),
-                        "accent",
-                    );
+                    ctk::badge(ui, &p, &self.game_label(), "accent");
                 });
                 ui.add_space(3.0);
                 ui.label(
@@ -4069,7 +4078,11 @@ impl ToolsetApp {
                 );
                 if Self::pref_bool(&self.prefs, "show_tips") {
                     ui.add_space(2.0);
-                    ui.label(RichText::new(TABS[self.tab].subtitle).color(muted).size(12.0));
+                    ui.label(
+                        RichText::new(TABS[self.tab].subtitle)
+                            .color(muted)
+                            .size(12.0),
+                    );
                 }
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -4158,6 +4171,35 @@ impl ToolsetApp {
                 });
             });
             ui.add_space(8.0);
+            ctk::section(
+                ui,
+                &p,
+                "Открыть все кадровые агентства",
+                |ui| {
+                    let mut unlock_all_recruitments = false;
+                    if ctk::draw_toggle_switch(
+                        ui,
+                        "unlock_all_recruitments",
+                        &mut unlock_all_recruitments,
+                    )
+                    .changed()
+                        && unlock_all_recruitments
+                    {
+                        self.apply_save_edit(
+                            "Открыть все кадровые агентства",
+                            |text| save_tools::unlock_recruitments(text, true),
+                        );
+                    }
+                    ctk::label(
+                    ui,
+                    &p,
+                    "Разблокирует все кадровые агентства на карте и в регионах установленных DLC",
+                    10.0,
+                    true,
+                );
+                },
+            );
+            ui.add_space(8.0);
             ui.horizontal(|ui| {
                 let active = self.mods.iter().filter(|row| row.active).count();
                 let conflicts = self.mods.iter().filter(|row| row.has_conflict).count();
@@ -4186,7 +4228,11 @@ impl ToolsetApp {
                 ctk::label(ui, &p, meta, 11.0, true);
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ctk::entry(ui, &p, &mut self.mod_search, "Поиск модов...", 210.0);
-                    let view_label = if self.mod_grid { "▤  Список" } else { "▦  Плитки" };
+                    let view_label = if self.mod_grid {
+                        "▤  Список"
+                    } else {
+                        "▦  Плитки"
+                    };
                     if ctk::button(ui, &p, view_label, false, 104.0) {
                         self.mod_grid = !self.mod_grid;
                     }
@@ -4270,7 +4316,10 @@ impl ToolsetApp {
                             let title = format!("Мод: {}", row.version);
                             egui::Frame::new()
                                 .fill(ctk::darken(ctk::surface(&p), 0.04))
-                                .stroke(egui::Stroke::new(1.0, ctk::with_alpha(ctk::border(&p), 190)))
+                                .stroke(egui::Stroke::new(
+                                    1.0,
+                                    ctk::with_alpha(ctk::border(&p), 190),
+                                ))
                                 .corner_radius(14.0)
                                 .inner_margin(egui::Margin::same(12))
                                 .show(col, |ui| {
@@ -4308,10 +4357,18 @@ impl ToolsetApp {
                                         if ctk::button(ui, &p, "↑", false, 26.0) {
                                             self.move_mod(*global_index, -1);
                                         }
-                                        if ctk::button_enabled(ui, &p, "○", false, 26.0, row.active) {
+                                        if ctk::button_enabled(ui, &p, "○", false, 26.0, row.active)
+                                        {
                                             self.toggle_mod_active(*global_index);
                                         }
-                                        if ctk::button_enabled(ui, &p, "✓", false, 26.0, !row.active) {
+                                        if ctk::button_enabled(
+                                            ui,
+                                            &p,
+                                            "✓",
+                                            false,
+                                            26.0,
+                                            !row.active,
+                                        ) {
                                             self.toggle_mod_active(*global_index);
                                         }
                                         if ctk::button(ui, &p, "✕", false, 26.0) {
@@ -4895,180 +4952,6 @@ impl ToolsetApp {
         });
     }
 
-    fn tab_tuner(&mut self, ui: &mut egui::Ui) {
-        let p = self.palette.clone();
-        ctk::section(ui, &p, "РЕКОМЕНДАЦИИ", |ui| {
-            ctk::label(ui, &p, "Закройте игру перед правками. Программа делает бэкап (game.sii.bak / profile.sii.bak / config.cfg.bak). Сначала загрузите сохранение и профиль в разделе «Ремонт».", 11.0, true);
-        });
-        ctk::section(
-            ui,
-            &p,
-            "ДЕНЬГИ · УРОВЕНЬ · НАВЫКИ",
-            |ui| {
-                ui.horizontal(|ui| {
-                    ctk::label(ui, &p, "Деньги", 11.0, true);
-                    let format = self.pref_str("money_format");
-                    let response =
-                        ctk::entry_bold(ui, &p, &mut self.entry_money, "1 000 000", 260.0);
-                    if response.changed() || response.lost_focus() {
-                        self.entry_money = Self::normalize_money_entry(&self.entry_money, &format);
-                    }
-                    let btn = egui::Button::new(
-                        egui::RichText::new("Выставить деньги")
-                            .color(ctk::fill(&p, "BG", "#0B0B0F"))
-                            .size(11.0)
-                            .strong(),
-                    )
-                    .fill(ctk::fill(&p, "SUCCESS", "#2DD4A0"))
-                    .corner_radius(10.0)
-                    .min_size(egui::vec2(150.0, 42.0));
-                    if ui.add(btn).clicked() {
-                        self.apply_money();
-                    }
-                });
-                ui.horizontal(|ui| {
-                    ctk::label(ui, &p, "Уровень / опыт", 11.0, true);
-                    let response = ctk::entry_bold(ui, &p, &mut self.entry_level, "100", 260.0);
-                    if response.changed() || response.lost_focus() {
-                        self.entry_level = normalize_int_entry(&self.entry_level);
-                    }
-                    if ctk::button(ui, &p, "Выставить уровень", true, 150.0) {
-                        self.apply_level();
-                    }
-                });
-                if Self::pref_bool(&self.prefs, "money_quick") {
-                    ui.add_space(8.0);
-                    ui.horizontal_wrapped(|ui| {
-                        for (label, mode, amount) in [
-                            ("+1кк", "add", 1_000_000i64),
-                            ("+5кк", "add", 5_000_000),
-                            ("+10кк", "add", 10_000_000),
-                            ("1кк", "set", 1_000_000),
-                        ] {
-                            if ctk::button(ui, &p, label, false, 72.0) {
-                                self.money_preset(mode, amount);
-                            }
-                        }
-                        if ctk::button(ui, &p, "Очистить", false, 90.0) {
-                            self.money_preset("clear", 0);
-                        }
-                    });
-                }
-                ui.add_space(10.0);
-                ui.horizontal_wrapped(|ui| {
-                    if ctk::button(ui, &p, "Прокачать все навыки", false, 150.0) {
-                        self.t_skills("truck");
-                    }
-                    if ctk::button(ui, &p, "Все водители: максимум", false, 170.0)
-                    {
-                        self.t_drivers_max();
-                    }
-                    if ctk::button(ui, &p, "Уровень 100", false, 110.0) {
-                        self.t_max_level();
-                    }
-                    if ctk::button(ui, &p, "ADR 7", false, 80.0) {
-                        self.t_one_skill("adr", 7);
-                    }
-                });
-                self.ui_skills_table(ui, "truck");
-                if Self::pref_bool(&self.prefs, "skill_presets") {
-                    ui.add_space(10.0);
-                    ctk::label(ui, &p, "ПРЕСЕТЫ ПЕРСОНАЖА", 9.0, true);
-                    ui.horizontal_wrapped(|ui| {
-                        for name in ["Новичок", "Дальнобойщик", "ADR 7", "Максимум"]
-                        {
-                            if ctk::button(ui, &p, name, false, 110.0) {
-                                self.apply_character_preset(name);
-                            }
-                        }
-                    });
-                }
-            },
-        );
-        ctk::section(ui, &p, "ОТКРЫТИЯ", |ui| {
-            let gap = 8.0;
-            let button_width = ((ui.available_width() - gap * 5.0) / 6.0).max(130.0);
-            ui.horizontal_wrapped(|ui| {
-                if ctk::button(ui, &p, "Все города", false, button_width) {
-                    self.t_cities();
-                }
-                if ctk::button(ui, &p, "Карта 100%", false, button_width) {
-                    self.t_map100();
-                }
-                if ctk::button(ui, &p, "Автосалоны", false, button_width) {
-                    self.t_dealers();
-                }
-                if ctk::button(ui, &p, "Кадровые агентства", false, button_width) {
-                    self.t_recruits();
-                }
-                if ctk::button(ui, &p, "Открыть все гаражи", false, button_width) {
-                    self.t_garages();
-                }
-                if ctk::button(ui, &p, "Улучшить все гаражи", false, button_width) {
-                    self.t_garages_upgrade();
-                }
-            });
-            if self.save_text.is_empty() {
-                ctk::label(
-                    ui,
-                    &p,
-                    "Сохранение ещё не загружено — дождитесь строки «Сохранение: …» в статусе",
-                    10.0,
-                    true,
-                );
-            }
-            if ctk::button(ui, &p, "Карта: детали", false, ui.available_width()) {
-                self.show_map_details();
-            }
-            ctk::label(ui, &p, &self.map_details, 9.0, true);
-        });
-        ctk::section(ui, &p, "АВТОПАРК", |ui| {
-            ui.horizontal_wrapped(|ui| {
-                if ctk::button(ui, &p, "Починить всё + детали", false, 160.0) {
-                    self.apply_feature(feature_key("repair_all"));
-                }
-                if ctk::button(ui, &p, "Заправить всё", false, 120.0) {
-                    self.apply_feature(feature_key("refuel_all"));
-                }
-                if ctk::button(ui, &p, "Пробег 0 км", false, 110.0) {
-                    self.apply_feature(feature_key("odometers_all"));
-                }
-            });
-        });
-        ctk::section(ui, &p, "КОНФИГ ИГРЫ", |ui| {
-            ui.horizontal_wrapped(|ui| {
-                if ctk::button(ui, &p, "Язык EN", false, 100.0) {
-                    self.apply_feature(feature_key("language_en"));
-                }
-                if ctk::button(ui, &p, "Язык RU", false, 100.0) {
-                    self.apply_feature(feature_key("language_ru"));
-                }
-            });
-            ctk::label(ui, &p, "Режим разработчика и консоль включаются в конфиге (g_developer, g_console); свободная камера — команда `camera` в консоли (~) при g_developer=1. Графику, FPS, трафик и буфер страниц настраивайте в разделе «Графика».", 10.0, true);
-        });
-        ctk::section(ui, &p, "ОБСЛУЖИВАНИЕ И ПЛАГИНЫ", |ui| {
-            ui.horizontal_wrapped(|ui| {
-                for label in [
-                    "Проверить целостность",
-                    "Очистить кэш",
-                    "Очистить логи",
-                    "Смена версии",
-                    "Маршруты Ctrl+F1",
-                    "Профили",
-                    "Копировать диагностику",
-                ] {
-                    if ctk::button(ui, &p, label, false, 140.0) {
-                        if label == "Копировать диагностику" {
-                            self.copy_diagnostics(ui.ctx());
-                        } else {
-                            self.service_action(label);
-                        }
-                    }
-                }
-            });
-        });
-    }
-
     fn tab_alt(&mut self, ui: &mut egui::Ui) {
         let p = self.palette.clone();
         ctk::section(ui, &p, "ВАЖНО", |ui| {
@@ -5101,7 +4984,8 @@ impl ToolsetApp {
         ctk::section(ui, &p, "НАВЫКИ ВОДИТЕЛЯ", |ui| {
             let mode = self.alt_mode();
             self.ui_skills_table(ui, mode);
-            if ctk::button_enabled(ui, &p, "Прокачать все навыки", false, 180.0, mode != "car") {
+            if ctk::button_enabled(ui, &p, "Прокачать все навыки", false, 180.0, mode != "car")
+            {
                 self.t_skills(mode);
             }
         });
@@ -6019,13 +5903,7 @@ impl ToolsetApp {
                     }
                 }
             });
-            ctk::label(
-                ui,
-                &p,
-                "Мастерская Steam (227300)",
-                10.0,
-                true,
-            );
+            ctk::label(ui, &p, "Мастерская Steam (227300)", 10.0, true);
             ui.horizontal(|ui| {
                 ctk::entry(
                     ui,
@@ -6035,7 +5913,8 @@ impl ToolsetApp {
                     420.0,
                 );
                 if ctk::button(ui, &p, "Обзор", false, 80.0) {
-                    let initial = (!self.steam_entry.is_empty()).then_some(self.steam_entry.as_str());
+                    let initial =
+                        (!self.steam_entry.is_empty()).then_some(self.steam_entry.as_str());
                     if let Some(folder) =
                         native_dialogs::pick_folder("Папка Steam Workshop 227300", initial)
                     {
@@ -6066,13 +5945,7 @@ impl ToolsetApp {
                 &mut self.game_exe_ets2
             };
             ui.horizontal(|ui| {
-                ctk::entry(
-                    ui,
-                    &p,
-                    exe_entry,
-                    ".../bin/win_x64/amtrucks.exe",
-                    420.0,
-                );
+                ctk::entry(ui, &p, exe_entry, ".../bin/win_x64/amtrucks.exe", 420.0);
                 if ctk::button(ui, &p, "Обзор", false, 80.0) {
                     if let Some(file) = native_dialogs::pick_open_file(
                         "Исполняемый файл игры",
@@ -6155,7 +6028,11 @@ impl ToolsetApp {
                 }
                 let path = PathBuf::from(&self.docs_path).join("mod");
                 if !native_dialogs::open_url(&path.to_string_lossy()) {
-                    self.toast("Не удалось открыть", path.to_string_lossy(), ToastKind::Warn);
+                    self.toast(
+                        "Не удалось открыть",
+                        path.to_string_lossy(),
+                        ToastKind::Warn,
+                    );
                 }
             }
             "Сохранения" => {
@@ -6165,7 +6042,11 @@ impl ToolsetApp {
                 };
                 let path = profile.join("save");
                 if !native_dialogs::open_url(&path.to_string_lossy()) {
-                    self.toast("Не удалось открыть", path.to_string_lossy(), ToastKind::Warn);
+                    self.toast(
+                        "Не удалось открыть",
+                        path.to_string_lossy(),
+                        ToastKind::Warn,
+                    );
                 }
             }
             "game.log" => {
@@ -6211,27 +6092,38 @@ impl ToolsetApp {
         match label {
             "Маршруты Ctrl+F1" => self.route.open = true,
             "Проверить целостность" => {
-                let app_id = if self.game == "ats" { "270880" } else { "227300" };
+                let app_id = if self.game == "ats" {
+                    "270880"
+                } else {
+                    "227300"
+                };
                 let url = format!("steam://validate/{app_id}");
-                self.dispatch_heavy("Проверка целостности".to_string(), move || {
-                    let opened = native_dialogs::open_url(&url);
-                    HeavyResult::Message {
-                        title: "Проверка целостности".to_string(),
-                        message: if opened {
-                            "Steam проверяет файлы игры".to_string()
-                        } else {
-                            "Не удалось открыть Steam".to_string()
-                        },
-                        kind: if opened {
-                            ToastKind::Success
-                        } else {
-                            ToastKind::Error
-                        },
-                    }
-                });
+                self.dispatch_heavy(
+                    "Проверка целостности".to_string(),
+                    move || {
+                        let opened = native_dialogs::open_url(&url);
+                        HeavyResult::Message {
+                            title: "Проверка целостности".to_string(),
+                            message: if opened {
+                                "Steam проверяет файлы игры".to_string()
+                            } else {
+                                "Не удалось открыть Steam".to_string()
+                            },
+                            kind: if opened {
+                                ToastKind::Success
+                            } else {
+                                ToastKind::Error
+                            },
+                        }
+                    },
+                );
             }
             "Смена версии" => {
-                let app_id = if self.game == "ats" { "270880" } else { "227300" };
+                let app_id = if self.game == "ats" {
+                    "270880"
+                } else {
+                    "227300"
+                };
                 let url = format!("steam://appproperties/{app_id}");
                 self.toast(
                     "Смена версии",
@@ -6239,11 +6131,7 @@ impl ToolsetApp {
                     ToastKind::Info,
                 );
                 if !native_dialogs::open_url(&url) {
-                    self.toast(
-                        "Ошибка",
-                        "Не удалось открыть Steam",
-                        ToastKind::Error,
-                    );
+                    self.toast("Ошибка", "Не удалось открыть Steam", ToastKind::Error);
                 }
             }
             "Очистить кэш" | "Очистить логи" => {
@@ -6528,8 +6416,7 @@ impl ToolsetApp {
                             ToastKind::Warn,
                         );
                     }
-                    self.pref_entries
-                        .insert(key.to_string(), current);
+                    self.pref_entries.insert(key.to_string(), current);
                 }
             }
         }
@@ -6628,7 +6515,9 @@ impl ToolsetApp {
     fn settings_service_action(&mut self, label: &str, ctx: &egui::Context) {
         match label {
             "Экспорт настроек" => {
-                if let Some(path) = native_dialogs::pick_save_file(label, SETTINGS_FILE, "JSON\0*.json\0", None) {
+                if let Some(path) =
+                    native_dialogs::pick_save_file(label, SETTINGS_FILE, "JSON\0*.json\0", None)
+                {
                     match write_json_file(&path, &self.settings) {
                         Ok(()) => self.toast("Настройки экспортированы", path, ToastKind::Success),
                         Err(err) => self.toast("Ошибка экспорта", err, ToastKind::Error),
@@ -6641,7 +6530,9 @@ impl ToolsetApp {
                         Ok(data) => {
                             if let Some(map) = data.get("prefs").and_then(Value::as_object) {
                                 self.prefs = preferences::normalize_preferences(
-                                    map.iter().map(|(key, value)| (key.clone(), value.clone())).collect(),
+                                    map.iter()
+                                        .map(|(key, value)| (key.clone(), value.clone()))
+                                        .collect(),
                                 );
                             }
                             self.pref_entries = self
@@ -6656,21 +6547,30 @@ impl ToolsetApp {
                                 .unwrap_or(&self.theme_name)
                                 .to_string();
                             let mode = normalized_theme_mode(
-                                data.get("theme_mode").and_then(Value::as_str).unwrap_or(&self.theme_mode),
+                                data.get("theme_mode")
+                                    .and_then(Value::as_str)
+                                    .unwrap_or(&self.theme_mode),
                             );
                             let custom = parse_palette(data.get("theme_custom"))
                                 .unwrap_or_else(|| self.theme_custom.clone());
                             self.apply_theme(&name, Some(&mode), Some(&custom), false, ctx);
                             self.apply_preferences(None);
                             self.persist();
-                            self.toast("Настройки импортированы", "Пути игры не изменены", ToastKind::Success);
+                            self.toast(
+                                "Настройки импортированы",
+                                "Пути игры не изменены",
+                                ToastKind::Success,
+                            );
                         }
                         Err(err) => self.toast("Ошибка импорта", err, ToastKind::Error),
                     }
                 }
             }
             "Сбросить настройки" => {
-                if native_dialogs::confirm("Сброс", "Вернуть настройки интерфейса к значениям по умолчанию?") {
+                if native_dialogs::confirm(
+                    "Сброс",
+                    "Вернуть настройки интерфейса к значениям по умолчанию?",
+                ) {
                     self.prefs = preferences::defaults();
                     self.pref_entries = self
                         .prefs
@@ -6679,11 +6579,17 @@ impl ToolsetApp {
                         .collect();
                     self.apply_preferences(None);
                     self.persist();
-                    self.toast("Настройки сброшены", "Пути и тема сохранены", ToastKind::Success);
+                    self.toast(
+                        "Настройки сброшены",
+                        "Пути и тема сохранены",
+                        ToastKind::Success,
+                    );
                 }
             }
             "Экспорт темы" => {
-                if let Some(path) = native_dialogs::pick_save_file(label, THEME_FILE, "JSON\0*.json\0", None) {
+                if let Some(path) =
+                    native_dialogs::pick_save_file(label, THEME_FILE, "JSON\0*.json\0", None)
+                {
                     let payload = json!({
                         "theme_name": self.theme_name,
                         "theme_custom": self.theme_custom,
@@ -6706,7 +6612,9 @@ impl ToolsetApp {
                                 .unwrap_or(&self.theme_name)
                                 .to_string();
                             let mode = normalized_theme_mode(
-                                data.get("theme_mode").and_then(Value::as_str).unwrap_or(&self.theme_mode),
+                                data.get("theme_mode")
+                                    .and_then(Value::as_str)
+                                    .unwrap_or(&self.theme_mode),
                             );
                             let custom = parse_palette(
                                 data.get("theme_custom").or_else(|| data.get("palette")),
@@ -6725,7 +6633,11 @@ impl ToolsetApp {
                 ) {
                     self.recent_saves.clear();
                     self.persist();
-                    self.toast("Список очищен", "Файлы сохранений на месте", ToastKind::Success);
+                    self.toast(
+                        "Список очищен",
+                        "Файлы сохранений на месте",
+                        ToastKind::Success,
+                    );
                 }
             }
             "Папка логов" => {
@@ -6742,10 +6654,18 @@ impl ToolsetApp {
                 let crash = Path::new(&self.docs_path).join("game.crash.txt");
                 if crash.exists() {
                     if !native_dialogs::open_url(&crash.to_string_lossy()) {
-                        self.toast("Не удалось открыть", crash.to_string_lossy(), ToastKind::Warn);
+                        self.toast(
+                            "Не удалось открыть",
+                            crash.to_string_lossy(),
+                            ToastKind::Warn,
+                        );
                     }
                 } else {
-                    self.toast("game.crash.txt не найден", "Краша не было — это хорошо", ToastKind::Info);
+                    self.toast(
+                        "game.crash.txt не найден",
+                        "Краша не было — это хорошо",
+                        ToastKind::Info,
+                    );
                 }
             }
             "Архив профиля" => {
@@ -6769,7 +6689,11 @@ impl ToolsetApp {
                     Ok(())
                 })();
                 match result {
-                    Ok(()) => self.toast("Файл городов", "Измените список и включите настройку", ToastKind::Info),
+                    Ok(()) => self.toast(
+                        "Файл городов",
+                        "Измените список и включите настройку",
+                        ToastKind::Info,
+                    ),
                     Err(err) => self.toast("Ошибка", err, ToastKind::Error),
                 }
             }
@@ -6799,7 +6723,11 @@ impl ToolsetApp {
                 self.map_reference_cache.clear();
                 self.map_details_cache.clear();
                 self.map_details_toast = false;
-                self.toast("Кэш очищен", "Данные будут перечитаны заново", ToastKind::Success);
+                self.toast(
+                    "Кэш очищен",
+                    "Данные будут перечитаны заново",
+                    ToastKind::Success,
+                );
             }
             _ => {}
         }
@@ -7033,14 +6961,20 @@ impl ToolsetApp {
                     ui.horizontal(|ui| {
                         ctk::label(ui, &p, "Версия DLC", 10.0, true);
                         ui.label(
-                            RichText::new(if dlc.version.is_empty() { "—" } else { &dlc.version })
-                                .color(ctk::text_color(&p, false))
-                                .size(13.0)
-                                .strong(),
+                            RichText::new(if dlc.version.is_empty() {
+                                "—"
+                            } else {
+                                &dlc.version
+                            })
+                            .color(ctk::text_color(&p, false))
+                            .size(13.0)
+                            .strong(),
                         );
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if dlc.busy {
-                                ui.label(RichText::new("ЗАГРУЗКА…").color(ctk::accent(&p)).size(10.0));
+                                ui.label(
+                                    RichText::new("ЗАГРУЗКА…").color(ctk::accent(&p)).size(10.0),
+                                );
                             }
                         });
                     });
@@ -7049,14 +6983,19 @@ impl ToolsetApp {
                         if ctk::button(
                             ui,
                             &p,
-                            if dlc.busy { "Загрузка…" } else { "Скачать DLC" },
+                            if dlc.busy {
+                                "Загрузка…"
+                            } else {
+                                "Скачать DLC"
+                            },
                             true,
                             150.0,
                         ) && !dlc.busy
                         {
                             self.start_dlc_download();
                         }
-                        if ctk::button(ui, &p, "Очистить загрузки", false, 150.0) && !dlc.busy {
+                        if ctk::button(ui, &p, "Очистить загрузки", false, 150.0) && !dlc.busy
+                        {
                             match dlc_manager::cleanup_downloads(&self.docs_path) {
                                 Ok((count, bytes)) => {
                                     self.dlc_progress.lock().unwrap().push(format!(
@@ -7110,21 +7049,26 @@ impl ToolsetApp {
                         true,
                     );
                     ui.add_space(8.0);
-                    egui::ScrollArea::vertical().max_height(150.0).show(ui, |ui| {
-                        for line in &dlc.log {
-                            ctk::label(ui, &p, line, 10.0, true);
-                        }
-                    });
+                    egui::ScrollArea::vertical()
+                        .max_height(150.0)
+                        .show(ui, |ui| {
+                            for line in &dlc.log {
+                                ctk::label(ui, &p, line, 10.0, true);
+                            }
+                        });
                 });
             if !open {
                 self.dlc_open = false;
             }
         }
         if self.pending_edit.is_some() {
-            let title = self.pending_edit.as_ref().map(|e| e.title.clone()).unwrap_or_default();
-            let message = format!(
-                "Применить «{title}» к сохранению?\nБэкап будет создан автоматически."
-            );
+            let title = self
+                .pending_edit
+                .as_ref()
+                .map(|e| e.title.clone())
+                .unwrap_or_default();
+            let message =
+                format!("Применить «{title}» к сохранению?\nБэкап будет создан автоматически.");
             let mut open = true;
             let mut confirm = false;
             let mut cancel = false;
@@ -7223,11 +7167,18 @@ impl ToolsetApp {
             let source = self.mod_import_source.clone();
             let allow_reverse = self.mod_import_allow_reverse;
             let reverse = self.mod_import_reverse;
-            let found = matches.iter().filter(|(_, entry, _)| entry.is_some()).count();
+            let found = matches
+                .iter()
+                .filter(|(_, entry, _)| entry.is_some())
+                .count();
             let count = format!(
                 "Найдено модов: {found} из {}. Порядок: {}.",
                 matches.len(),
-                if reverse { "снизу вверх" } else { "сверху вниз" }
+                if reverse {
+                    "снизу вверх"
+                } else {
+                    "сверху вниз"
+                }
             );
             egui::Window::new("Импорт порядка модов")
                 .open(&mut open)
@@ -7324,35 +7275,32 @@ impl ToolsetApp {
                             .size(10.0),
                         );
                     }
-                    ui.with_layout(
-                        egui::Layout::right_to_left(egui::Align::Center),
-                        |ui| {
-                            if ctk::sized_button(
-                                ui,
-                                "✓  Применить",
-                                ctk::fill(&p, "SUCCESS", "#2DD4A0"),
-                                ctk::fill(&p, "TEXT", "#F4F4F7"),
-                                140.0,
-                                36.0,
-                                11.0,
-                                true,
-                            ) {
-                                apply = true;
-                            }
-                            if ctk::sized_button(
-                                ui,
-                                "Отмена",
-                                ctk::fill(&p, "SURFACE_HI", "#1B1B22"),
-                                ctk::fill(&p, "TEXT", "#F4F4F7"),
-                                100.0,
-                                36.0,
-                                11.0,
-                                false,
-                            ) {
-                                cancel = true;
-                            }
-                        },
-                    );
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if ctk::sized_button(
+                            ui,
+                            "✓  Применить",
+                            ctk::fill(&p, "SUCCESS", "#2DD4A0"),
+                            ctk::fill(&p, "TEXT", "#F4F4F7"),
+                            140.0,
+                            36.0,
+                            11.0,
+                            true,
+                        ) {
+                            apply = true;
+                        }
+                        if ctk::sized_button(
+                            ui,
+                            "Отмена",
+                            ctk::fill(&p, "SURFACE_HI", "#1B1B22"),
+                            ctk::fill(&p, "TEXT", "#F4F4F7"),
+                            100.0,
+                            36.0,
+                            11.0,
+                            false,
+                        ) {
+                            cancel = true;
+                        }
+                    });
                 });
             if toggle {
                 self.toggle_import_direction();
@@ -7441,7 +7389,8 @@ impl ToolsetApp {
             let lifetime = Self::pref_int(&self.prefs, "toast_ms")
                 .clamp(1200, 20_000)
                 .max(1200) as u64;
-            let animations = self.animations_enabled && !Self::pref_bool(&self.prefs, "reduce_motion");
+            let animations =
+                self.animations_enabled && !Self::pref_bool(&self.prefs, "reduce_motion");
             let slide = toast_slide(elapsed, lifetime, animations);
             let visible = if animations { lifetime + 260 } else { lifetime };
             let toast_title = toast_display_text(&toast.title);
@@ -7469,7 +7418,11 @@ impl ToolsetApp {
                 // leaving the lower corners of the frame unfilled.
                 let screen = ctx.content_rect();
                 let right = screen.right() + x;
-                let edge = if top { screen.top() + y } else { screen.bottom() + y };
+                let edge = if top {
+                    screen.top() + y
+                } else {
+                    screen.bottom() + y
+                };
                 let (min_y, max_y) = if top {
                     (edge, edge + height)
                 } else {
@@ -7595,7 +7548,11 @@ impl ToolsetApp {
         let total = self.mods.len();
         let active = self.mods.iter().filter(|row| row.active).count();
         let conflicts = self.mods.iter().filter(|row| row.has_conflict).count();
-        let ratio = if total == 0 { 0.0 } else { active as f32 / total as f32 };
+        let ratio = if total == 0 {
+            0.0
+        } else {
+            active as f32 / total as f32
+        };
         let profile = self
             .profiles
             .iter()
@@ -7664,26 +7621,21 @@ impl ToolsetApp {
             1 => self.tab_repair(ui),
             2 => self.tab_trailers(ui),
             3 => self.tab_plugins(ui),
-            4 => self.tab_tuner(ui),
-            5 => self.tab_alt(ui),
-            6 => self.tab_graphics(ui),
-            7 => self.tab_features(ui),
-            8 => self.tab_easter(ui),
+            4 => self.tab_alt(ui),
+            5 => self.tab_graphics(ui),
+            6 => self.tab_features(ui),
+            7 => self.tab_easter(ui),
             _ => self.tab_settings(ui),
         }
     }
-
 }
-
-
 
 impl eframe::App for ToolsetApp {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         let toast_lifetime = Self::pref_int(&self.prefs, "toast_ms")
             .clamp(1200, 20_000)
             .max(1200) as u64;
-        let animations =
-            self.animations_enabled && !Self::pref_bool(&self.prefs, "reduce_motion");
+        let animations = self.animations_enabled && !Self::pref_bool(&self.prefs, "reduce_motion");
         if let Some(toast) = self.toast.as_mut() {
             let elapsed = toast.started.elapsed().as_millis() as u64;
             let t = (elapsed.min(toast_lifetime) as f32 / toast_lifetime as f32).clamp(0.0, 1.0);
@@ -7704,9 +7656,7 @@ impl eframe::App for ToolsetApp {
                 self.toast = None;
             }
         }
-        let repaint_after = if self.toast.is_some()
-            || self.dlc_progress.lock().unwrap().busy
-        {
+        let repaint_after = if self.toast.is_some() || self.dlc_progress.lock().unwrap().busy {
             Some(Duration::from_millis(16))
         } else {
             None
@@ -7800,13 +7750,7 @@ impl eframe::App for ToolsetApp {
         let backdrop = ui.max_rect();
         let bg = ctk::fill(&p, "BG", "#07070B");
         ui.painter().rect_filled(backdrop, 0.0, bg);
-        ctk::paint_gradient(
-            ui.painter(),
-            backdrop,
-            0.0,
-            bg,
-            ctk::darken(bg, 0.12),
-        );
+        ctk::paint_gradient(ui.painter(), backdrop, 0.0, bg, ctk::darken(bg, 0.12));
         if !Self::pref_bool(&self.prefs, "hide_glows") {
             // No coloured ambient orbs: they read as a blue slab behind the
             // cards, especially in warm themes.  Only the subtle grid stays.
@@ -7840,16 +7784,18 @@ impl eframe::App for ToolsetApp {
             .resizable(false)
             .show_separator_line(false)
             .show(ui, |ui| self.ui_sidebar(ui));
-        egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |ui| {
-            self.ui_header(ui);
-            egui::ScrollArea::vertical()
-                .id_salt("pages")
-                .show(ui, |ui| {
-                    ui.set_width(ui.available_width().max(600.0));
-                    self.ui_page(ui);
-                    ui.add_space(40.0);
-                });
-        });
+        egui::CentralPanel::default()
+            .frame(egui::Frame::NONE)
+            .show(ui, |ui| {
+                self.ui_header(ui);
+                egui::ScrollArea::vertical()
+                    .id_salt("pages")
+                    .show(ui, |ui| {
+                        ui.set_width(ui.available_width().max(600.0));
+                        self.ui_page(ui);
+                        ui.add_space(40.0);
+                    });
+            });
         self.ui_route(&ctx);
         self.ui_dialogs(&ctx);
     }
@@ -7906,8 +7852,8 @@ fn money_format_value(amount: i64, format: &str) -> String {
 /// Pure prefill calculation behind the quick money buttons.  It never writes
 /// to disk: the caller only formats the returned value into the entry widget.
 fn money_preset_value(entry: &str, save_text: &str, mode: &str, amount: i64) -> Option<i64> {
-    let base = save_tools::parse_money_input(entry)
-        .unwrap_or_else(|| save_tools::read_money(save_text));
+    let base =
+        save_tools::parse_money_input(entry).unwrap_or_else(|| save_tools::read_money(save_text));
     save_tools::money_preset(base, mode, amount)
 }
 
@@ -7981,7 +7927,9 @@ fn group_money_body(body: &str, format: &str) -> Option<String> {
             || groups[0].is_empty()
             || groups[0].len() > 3
             || groups[1..].iter().any(|group| group.len() != 3)
-            || groups.iter().any(|group| !group.chars().all(|ch| ch.is_ascii_digit()))
+            || groups
+                .iter()
+                .any(|group| !group.chars().all(|ch| ch.is_ascii_digit()))
         {
             return None;
         }
@@ -8081,7 +8029,11 @@ fn game_exe_path(settings: &Value, game: &str) -> String {
     } else {
         lower.contains("euro") || lower.contains("ets2")
     };
-    if belongs { legacy } else { String::new() }
+    if belongs {
+        legacy
+    } else {
+        String::new()
+    }
 }
 
 fn settings_path() -> PathBuf {
@@ -8582,7 +8534,9 @@ fn hotkey_code(part: &str) -> Option<u16> {
         }
         key if key.len() == 1 => {
             let letter = key.as_bytes()[0];
-            (b'a'..=b'z').contains(&letter).then_some(0x41 + (letter - b'a') as u16)
+            (b'a'..=b'z')
+                .contains(&letter)
+                .then_some(0x41 + (letter - b'a') as u16)
         }
         _ => None,
     }
@@ -8593,10 +8547,7 @@ fn hotkey_codes(index: u8) -> Vec<u16> {
         .get(index as usize)
         .copied()
         .unwrap_or(HOTKEY_PRESETS[0]);
-    preset
-        .split('+')
-        .filter_map(hotkey_code)
-        .collect()
+    preset.split('+').filter_map(hotkey_code).collect()
 }
 
 fn route_game_key(value: &str) -> &'static str {
@@ -8653,11 +8604,7 @@ fn install_fonts(ctx: &egui::Context) {
     }
 }
 
-fn apply_visuals(
-    ctx: &egui::Context,
-    palette: &BTreeMap<String, String>,
-    theme_mode: &str,
-) {
+fn apply_visuals(ctx: &egui::Context, palette: &BTreeMap<String, String>, theme_mode: &str) {
     ctx.set_theme(match theme_mode {
         "Dark" => egui::ThemePreference::Dark,
         "Light" => egui::ThemePreference::Light,
@@ -9122,10 +9069,7 @@ fn newest_save_in_docs(docs: &str) -> Option<String> {
                 .and_then(|meta| meta.modified())
                 .unwrap_or(UNIX_EPOCH);
             let path = file.to_string_lossy().into_owned();
-            if best
-                .as_ref()
-                .map_or(true, |(stamp, _)| modified > *stamp)
-            {
+            if best.as_ref().map_or(true, |(stamp, _)| modified > *stamp) {
                 best = Some((modified, path));
             }
         }
@@ -9162,7 +9106,11 @@ fn recent_paths_from_settings(settings: &Value, game: &str) -> Vec<String> {
         } else {
             lower.contains("euro truck simulator 2") || lower.contains("eurotrucksimulator2")
         };
-        if belongs_to_game && !path.is_empty() && Path::new(&path).is_file() && !paths.contains(&path) {
+        if belongs_to_game
+            && !path.is_empty()
+            && Path::new(&path).is_file()
+            && !paths.contains(&path)
+        {
             paths.push(path);
         }
     }
@@ -9246,7 +9194,9 @@ fn mod_matches(row: &ModRow, query: &str, active_only: bool, conflicts_only: boo
 /// a neutral tile keeps list/grid rows aligned when a mod has no icon.
 fn mod_thumbnail(ui: &mut egui::Ui, p: &BTreeMap<String, String>, row: &ModRow, size: f32) {
     if row.icon.is_empty() {
-        let rect = ui.allocate_exact_size(egui::vec2(size, size), egui::Sense::hover()).0;
+        let rect = ui
+            .allocate_exact_size(egui::vec2(size, size), egui::Sense::hover())
+            .0;
         ui.painter()
             .rect_filled(rect, 6.0, ctk::darken(ctk::surface_hi(p), 0.18));
         ui.painter().rect_stroke(
@@ -9678,7 +9628,11 @@ where
         title,
         message,
         is_save,
-        format: if is_save { "text".to_string() } else { file_format },
+        format: if is_save {
+            "text".to_string()
+        } else {
+            file_format
+        },
         edited_text: if is_save { edited } else { String::new() },
         vehicles,
         owned,
@@ -9766,7 +9720,11 @@ where
     // back as text SII, with the original bytes kept in the backup.  Requiring
     // `format == "text"` here made every button on a real encrypted save do
     // nothing, so only require a successfully decoded SiiNunit document.
-    if format.is_empty() || !source_text.trim_start_matches('\u{feff}').starts_with("SiiNunit") {
+    if format.is_empty()
+        || !source_text
+            .trim_start_matches('\u{feff}')
+            .starts_with("SiiNunit")
+    {
         return HeavyResult::Message {
             title: "Нужен текстовый SII".to_string(),
             message: "Не удалось прочитать сохранение — правка отменена".to_string(),
@@ -9868,8 +9826,8 @@ fn read_path(path: &Path) -> Result<Vec<u8>, String> {
 }
 
 fn read_json_file(path: &str) -> Result<Value, String> {
-    let text = fs::read_to_string(path)
-        .map_err(|err| format!("Не удалось прочитать файл: {err}"))?;
+    let text =
+        fs::read_to_string(path).map_err(|err| format!("Не удалось прочитать файл: {err}"))?;
     let value: Value = serde_json::from_str(text.trim_start_matches('\u{feff}'))
         .map_err(|err| format!("Некорректный JSON: {err}"))?;
     if value.is_object() {
@@ -9880,8 +9838,8 @@ fn read_json_file(path: &str) -> Result<Value, String> {
 }
 
 fn write_json_file(path: &str, value: &Value) -> Result<(), String> {
-    let text = serde_json::to_string_pretty(value)
-        .map_err(|err| format!("Ошибка экспорта: {err}"))?;
+    let text =
+        serde_json::to_string_pretty(value).map_err(|err| format!("Ошибка экспорта: {err}"))?;
     fs::write(path, text).map_err(|err| format!("Ошибка экспорта: {err}"))
 }
 
@@ -10278,7 +10236,10 @@ mod tests {
         ];
         for (index, icon) in icons.iter().enumerate() {
             assert!(!icon.is_empty());
-            assert!(!icons[..index].contains(icon), "duplicate toast icon: {icon}");
+            assert!(
+                !icons[..index].contains(icon),
+                "duplicate toast icon: {icon}"
+            );
         }
     }
 
@@ -10290,13 +10251,21 @@ mod tests {
         let text_left = TOAST_BADGE + TOAST_GAP;
         assert!(text_left > TOAST_BADGE);
         let text_width = 400.0 - 32.0 - text_left;
-        assert!((318.0..=322.0).contains(&text_width), "text_width={text_width}");
+        assert!(
+            (318.0..=322.0).contains(&text_width),
+            "text_width={text_width}"
+        );
         // 16 top margin + title row + badge clearance + message row + 12px
         // gap + 3px progress + 7px lower margin.
         assert_eq!(TOAST_BASE_HEIGHT, 96.0);
         assert!(TOAST_BASE_HEIGHT >= 16.0 + 18.0 + (TOAST_BADGE - 18.0) + 14.0 + 12.0 + 3.0 + 16.0);
-        let wrapped = toast_display_text("C:\\Users\\Administrator\\Documents\\American Truck Simulator\\save\\game.sii");
-        assert!(wrapped.contains('\u{200b}'), "long paths need break opportunities");
+        let wrapped = toast_display_text(
+            "C:\\Users\\Administrator\\Documents\\American Truck Simulator\\save\\game.sii",
+        );
+        assert!(
+            wrapped.contains('\u{200b}'),
+            "long paths need break opportunities"
+        );
     }
 
     #[test]
@@ -10378,7 +10347,7 @@ mod tests {
             "remembered_tab": "graphics",
             "remembered_profile": "F3A081B3"
         });
-        assert_eq!(remembered_tab_index(&settings, &prefs), 6);
+        assert_eq!(remembered_tab_index(&settings, &prefs), 5);
         assert_eq!(remembered_profile_id(&settings, &prefs), "F3A081B3");
 
         // Removed buyshop tab and stale ids must not hijack startup.
@@ -10434,17 +10403,12 @@ mod tests {
         let settings = json!({ "docs": docs_by_game });
         assert_eq!(saved_docs_paths(&settings), docs_by_game);
 
-        let snapshot = build_snapshot(
-            "ets2",
-            "",
-            "",
-            "",
-            "",
-            "",
-            HashSet::new(),
-            &docs_by_game,
-        );
-        assert!(snapshot.game_available.get("ets2").copied().unwrap_or(false));
+        let snapshot = build_snapshot("ets2", "", "", "", "", "", HashSet::new(), &docs_by_game);
+        assert!(snapshot
+            .game_available
+            .get("ets2")
+            .copied()
+            .unwrap_or(false));
         assert!(snapshot.game_available.get("ats").copied().unwrap_or(false));
     }
 
@@ -10485,7 +10449,6 @@ mod tests {
             ("repair", "Ремонт"),
             ("trailers", "Прицепы"),
             ("plugins", "Плагины"),
-            ("tuner", "Фуры"),
             ("alt", "Легковые"),
             ("graphics", "Графика"),
             ("features", "Фичи"),
@@ -10553,10 +10516,21 @@ mod tests {
     #[test]
     fn money_parse_accepts_grouped_values_and_rejects_empty_or_malformed() {
         assert_eq!(save_tools::parse_money_input("1,000,000"), Some(1_000_000));
-        assert_eq!(save_tools::parse_money_input("1\u{a0}000\u{a0}000"), Some(1_000_000));
+        assert_eq!(
+            save_tools::parse_money_input("1\u{a0}000\u{a0}000"),
+            Some(1_000_000)
+        );
         assert_eq!(save_tools::parse_money_input("1кк"), Some(1_000_000));
         assert_eq!(save_tools::parse_money_input("2,5м"), Some(2_500_000));
-        for invalid in ["", " ", "abc", "кк", "1ккк", "-1", "999999999999999999999999"] {
+        for invalid in [
+            "",
+            " ",
+            "abc",
+            "кк",
+            "1ккк",
+            "-1",
+            "999999999999999999999999",
+        ] {
             assert_eq!(
                 save_tools::parse_money_input(invalid),
                 None,
@@ -10664,7 +10638,10 @@ mod tests {
             |text| (text.replace("money_account: 100", "money_account: 200"), 1),
         );
         let HeavyResult::FileWritten { format, .. } = &result else {
-            panic!("decoded binary purchase was rejected: {}", heavy_kind(&result));
+            panic!(
+                "decoded binary purchase was rejected: {}",
+                heavy_kind(&result)
+            );
         };
         assert_eq!(format, "text");
         assert!(fs::read_to_string(&path)

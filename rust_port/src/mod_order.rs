@@ -451,12 +451,8 @@ fn zip_find(path: &Path, wanted: &[&str]) -> Option<(String, Vec<u8>)> {
             break;
         }
         let method = u16::from_le_bytes([header[10], header[11]]);
-        let compressed_size = u32::from_le_bytes([
-            header[20],
-            header[21],
-            header[22],
-            header[23],
-        ]) as usize;
+        let compressed_size =
+            u32::from_le_bytes([header[20], header[21], header[22], header[23]]) as usize;
         let name_len = u16::from_le_bytes([header[28], header[29]]) as usize;
         let extra_len = u16::from_le_bytes([header[30], header[31]]) as usize;
         let comment_len = u16::from_le_bytes([header[32], header[33]]) as usize;
@@ -465,7 +461,8 @@ fn zip_find(path: &Path, wanted: &[&str]) -> Option<(String, Vec<u8>)> {
         file.read_exact(&mut name).ok()?;
         let name = String::from_utf8_lossy(&name).into_owned();
         if !wanted.iter().any(|suffix| name.ends_with(suffix)) {
-            file.seek(SeekFrom::Current((extra_len + comment_len) as i64)).ok()?;
+            file.seek(SeekFrom::Current((extra_len + comment_len) as i64))
+                .ok()?;
             continue;
         }
         if compressed_size > 16 * 1024 * 1024 {
@@ -479,7 +476,8 @@ fn zip_find(path: &Path, wanted: &[&str]) -> Option<(String, Vec<u8>)> {
         }
         let local_name_len = u16::from_le_bytes([local_header[26], local_header[27]]) as usize;
         let local_extra_len = u16::from_le_bytes([local_header[28], local_header[29]]) as usize;
-        file.seek(SeekFrom::Current((local_name_len + local_extra_len) as i64)).ok()?;
+        file.seek(SeekFrom::Current((local_name_len + local_extra_len) as i64))
+            .ok()?;
         let mut payload = vec![0_u8; compressed_size];
         file.read_exact(&mut payload).ok()?;
         let decoded = match method {
@@ -499,8 +497,7 @@ fn zip_find(path: &Path, wanted: &[&str]) -> Option<(String, Vec<u8>)> {
 }
 
 fn zip_manifest(path: &Path) -> Option<String> {
-    zip_find(path, &["manifest.sii"])
-        .map(|(_, bytes)| String::from_utf8_lossy(&bytes).into_owned())
+    zip_find(path, &["manifest.sii"]).map(|(_, bytes)| String::from_utf8_lossy(&bytes).into_owned())
 }
 
 const ICON_NAMES: &[&str] = &[

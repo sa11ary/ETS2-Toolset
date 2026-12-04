@@ -681,7 +681,13 @@ fn garages_open_all(text: &str) -> (String, usize) {
 
 /// Expand a numeric array field in one SII block to `count` null slots.
 /// Existing entries are dropped: an upgraded garage starts empty anyway.
-fn expand_empty_array(lines: &mut Vec<String>, start: usize, end: usize, key: &str, count: usize) -> Option<usize> {
+fn expand_empty_array(
+    lines: &mut Vec<String>,
+    start: usize,
+    end: usize,
+    key: &str,
+    count: usize,
+) -> Option<usize> {
     let header = re(&format!(
         r"^([ \t]*){}:[ \t]*\d+[ \t]*\r?$",
         regex::escape(key)
@@ -691,10 +697,7 @@ fn expand_empty_array(lines: &mut Vec<String>, start: usize, end: usize, key: &s
     };
     let indent = leading_ws(&lines[index]);
     let eol = eol(&lines[index]);
-    let member = re(&format!(
-        r"^[ \t]*{}\[\d+\]:",
-        regex::escape(key)
-    ));
+    let member = re(&format!(r"^[ \t]*{}\[\d+\]:", regex::escape(key)));
     let mut cursor = index + 1;
     let mut removed = 0usize;
     while cursor <= end && member.is_match(strip_eol(&lines[cursor])) {
@@ -738,10 +741,7 @@ pub fn garages_upgrade_stats(text: &str) -> (usize, usize) {
 
 /// Find a numeric field line anywhere in a block (not just 0/1).
 fn find_number_line(lines: &[String], start: usize, end: usize, key: &str) -> Option<usize> {
-    let pattern = format!(
-        r"^([ \t]*){}:[ \t]*\d+[ \t]*\r?$",
-        regex::escape(key)
-    );
+    let pattern = format!(r"^([ \t]*){}:[ \t]*\d+[ \t]*\r?$", regex::escape(key));
     let re = re(&pattern);
     (start..=end).find(|&index| re.is_match(strip_eol(&lines[index])))
 }
@@ -2142,7 +2142,8 @@ g_lang: \"en_gb\"\n\
         let (fixed, count) = garages_upgrade_all(mid_status);
         assert_eq!(count, 1);
         assert!(fixed.contains("status: 6"));
-        let (unchanged, none) = garages_upgrade_all("SiiNunit\n{\n garage : garage.locked {\n  status: 0\n }\n}\n");
+        let (unchanged, none) =
+            garages_upgrade_all("SiiNunit\n{\n garage : garage.locked {\n  status: 0\n }\n}\n");
         assert_eq!(none, 0);
         assert!(unchanged.contains("status: 0"));
     }
