@@ -1,0 +1,39 @@
+[package]
+name = "ets2_toolset"
+version = "0.1.19"
+edition = "2021"
+
+[lib]
+name = "ets2_toolset"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ETS2_Toolset_Rust"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.37"
+egui = "0.37"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+regex = "1"
+dirs = "6"
+aes = "0.8"
+cbc = { version = "0.1", features = ["block-padding"] }
+flate2 = "1"
+reqwest = { version = "0.12", features = ["blocking", "json", "stream"] }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+sha2 = "0.10"
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }

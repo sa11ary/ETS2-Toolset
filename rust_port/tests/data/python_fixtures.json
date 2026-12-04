@@ -1,0 +1,1314 @@
+{
+  "feature_outputs": {
+    "binary_saves": {
+      "changed": 0,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n"
+    },
+    "career_alt": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "career_truck": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "config_dedupe": {
+      "changed": 0,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n"
+    },
+    "console_off": {
+      "changed": 1,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset g_developer \"0\"\n"
+    },
+    "console_on": {
+      "changed": 2,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"1\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset g_developer \"1\"\n"
+    },
+    "crash_repair": {
+      "changed": 1,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"/def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "discovery_only": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "drivers_adr_max": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "drivers_skills_max": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "drivers_xp_max": {
+      "changed": 1,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 1000000\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "fps_120": {
+      "changed": 1,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset t_limit_fps \"1\"\nuset t_locked_fps \"120\"\n"
+    },
+    "fps_60": {
+      "changed": 1,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset t_limit_fps \"1\"\nuset t_locked_fps \"60\"\n"
+    },
+    "fps_best": {
+      "changed": 5,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset r_vsync \"0\"\nuset t_limit_fps \"60\"\nuset t_locked_fps \"60\"\nuset g_fps \"1\"\nuset g_ignore_low_fps \"1\"\n"
+    },
+    "fps_quality": {
+      "changed": 5,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset r_vsync \"1\"\nuset t_limit_fps \"60\"\nuset t_locked_fps \"60\"\nuset g_fps \"0\"\nuset g_ignore_low_fps \"1\"\n"
+    },
+    "fps_unlimited": {
+      "changed": 1,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset t_limit_fps \"0\"\nuset t_locked_fps \"0\"\n"
+    },
+    "garages_clear": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "garages_open_all": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "garages_repair": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "graphics_low": {
+      "changed": 20,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset g_gfx_quality \"-1\"\nuset g_gfx_advanced \"0\"\nuset g_veg_detail \"0\"\nuset g_grass_density \"0\"\nuset g_reflection \"0\"\nuset g_rain_reflection \"0\"\nuset r_texture_detail \"1\"\nuset r_anisotropy_factor \"0\"\nuset r_sun_shadow_quality \"0\"\nuset r_sun_shadow_texture_size \"512\"\nuset r_fake_shadows \"0\"\nuset r_ssao \"0\"\nuset r_sunshafts \"0\"\nuset r_cloud_shadows \"0\"\nuset r_mirror_scale_x \"0.5\"\nuset r_mirror_scale_y \"0.5\"\nuset r_mirror_view_distance \"80\"\nuset r_mlaa \"0\"\nuset r_scale_x \"0.75\"\nuset r_scale_y \"0.75\"\n"
+    },
+    "graphics_ultra": {
+      "changed": 20,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset g_gfx_quality \"-1\"\nuset g_gfx_advanced \"1\"\nuset g_veg_detail \"2\"\nuset g_grass_density \"2\"\nuset g_reflection \"3\"\nuset g_rain_reflection \"3\"\nuset r_texture_detail \"0\"\nuset r_anisotropy_factor \"1\"\nuset r_sun_shadow_quality \"4\"\nuset r_sun_shadow_texture_size \"4096\"\nuset r_fake_shadows \"2\"\nuset r_ssao \"1\"\nuset r_sunshafts \"1\"\nuset r_cloud_shadows \"1\"\nuset r_mirror_scale_x \"1\"\nuset r_mirror_scale_y \"1\"\nuset r_mirror_view_distance \"160\"\nuset r_mlaa \"1\"\nuset r_scale_x \"1\"\nuset r_scale_y \"1\"\n"
+    },
+    "lang_en": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "lang_ru": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "level_max": {
+      "changed": 1,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 614700\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "map_dedupe": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "mods_clear": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "mods_dedupe": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "mods_reverse": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "mods_sort": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "money_billion": {
+      "changed": 1,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1000125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "money_half": {
+      "changed": 1,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 62500\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "money_max": {
+      "changed": 1,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 999999999\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "money_million": {
+      "changed": 1,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "odometers_all": {
+      "changed": 2,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 0\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 0\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "odometers_trailers": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "odometers_trucks": {
+      "changed": 2,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 0\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 0\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "page_size_20": {
+      "changed": 1,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset r_buffer_page_size \"20\"\n"
+    },
+    "page_size_default": {
+      "changed": 1,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\nuset r_buffer_page_size \"10\"\n"
+    },
+    "paths_absolute": {
+      "changed": 1,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"/def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "plaintext_saves": {
+      "changed": 1,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"2\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n"
+    },
+    "profit_logs_reset": {
+      "changed": 2,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 0\n acc_distance_free: 0\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "refuel_all": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "refuel_half": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "refuel_trailers": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "refuel_trucks": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "repair_all": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "repair_trailers": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "repair_trucks": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "repair_unfixable": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "report_config": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "report": "config.cfg:\n  g_developer = —\n  g_console = 0\n  g_save_format = 0\n  t_limit_fps = —\n  t_locked_fps = —\n  g_traffic = —\n  r_buffer_page_size = —\n  g_lang = —"
+    },
+    "report_crash": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "report": "Риски краша:\n  битые data_path: 1\n  пустые гаражи: 0"
+    },
+    "report_drivers": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "report": "Водителей в сохранении: 1\n  driver.0"
+    },
+    "report_duplicates": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "report": "Повторных ID нет"
+    },
+    "report_garages": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "report": "Открыто гаражей: 0 из 1\nТребуют починки: 1\nБитых data_path: 1"
+    },
+    "report_inventory": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "report": "Инвентарь:\nГрузовики: 2\nПрицепы: 0\nАвтобусы: 0\nЛегковые: 0\nВодители: 0"
+    },
+    "report_map": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "report": "Посещено городов: 0\nОткрыто дилеров: 0\nТочек discovery: 0"
+    },
+    "report_mods": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "report": "Активных модов: 0\nДубликатов: 0\n"
+    },
+    "report_skills": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "report": "Навыки:\n  adr: 0\n  fragile: 0\n  heavy: 0\n  long_dist: 0\n  mechanical: 0\n  urgent: 0"
+    },
+    "skills_adr_only": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "skills_bus_max": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "skills_eco": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "skills_professional": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "skills_reset": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "skills_truck_max": {
+      "changed": 0,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "traffic_full": {
+      "changed": 1,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1.0\"\nuset g_page_size \"10\"\n"
+    },
+    "traffic_off": {
+      "changed": 1,
+      "input": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"1\"\nuset g_page_size \"10\"\n",
+      "output": "uset g_console \"0\"\nuset g_save_format \"0\"\nuset fps_limit \"60\"\nuset g_traffic \"0.0\"\nuset g_page_size \"10\"\n"
+    },
+    "xp_max": {
+      "changed": 2,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 1000000000\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 1000000000\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    "xp_million": {
+      "changed": 2,
+      "input": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+      "output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 1012500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 1012500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    }
+  },
+  "features": [
+    {
+      "category": "Карьера",
+      "key": "money_max",
+      "scope": "save",
+      "title": "Деньги: максимум"
+    },
+    {
+      "category": "Карьера",
+      "key": "money_million",
+      "scope": "save",
+      "title": "Деньги: +1 млн"
+    },
+    {
+      "category": "Карьера",
+      "key": "money_billion",
+      "scope": "save",
+      "title": "Деньги: +1 млрд"
+    },
+    {
+      "category": "Карьера",
+      "key": "money_half",
+      "scope": "save",
+      "title": "Деньги: оставить половину"
+    },
+    {
+      "category": "Карьера",
+      "key": "xp_max",
+      "scope": "save",
+      "title": "Опыт: максимум"
+    },
+    {
+      "category": "Карьера",
+      "key": "xp_million",
+      "scope": "save",
+      "title": "Опыт: +1 млн"
+    },
+    {
+      "category": "Карьера",
+      "key": "level_max",
+      "scope": "save",
+      "title": "Уровень: 100"
+    },
+    {
+      "category": "Навыки",
+      "key": "skills_truck_max",
+      "scope": "save",
+      "title": "Навыки фур: максимум"
+    },
+    {
+      "category": "Навыки",
+      "key": "skills_bus_max",
+      "scope": "save",
+      "title": "Навыки автобусов: максимум"
+    },
+    {
+      "category": "Навыки",
+      "key": "skills_professional",
+      "scope": "save",
+      "title": "Навыки: профи (3)"
+    },
+    {
+      "category": "Навыки",
+      "key": "skills_eco",
+      "scope": "save",
+      "title": "Навыки: эко-дальнобой"
+    },
+    {
+      "category": "Навыки",
+      "key": "skills_adr_only",
+      "scope": "save",
+      "title": "Только ADR 7"
+    },
+    {
+      "category": "Навыки",
+      "key": "skills_reset",
+      "scope": "save",
+      "title": "Сбросить навыки"
+    },
+    {
+      "category": "Водители",
+      "key": "drivers_skills_max",
+      "scope": "save",
+      "title": "Водители: все навыки"
+    },
+    {
+      "category": "Водители",
+      "key": "drivers_adr_max",
+      "scope": "save",
+      "title": "Водители: ADR 7"
+    },
+    {
+      "category": "Водители",
+      "key": "drivers_xp_max",
+      "scope": "save",
+      "title": "Водители: опыт 1 млн"
+    },
+    {
+      "category": "Автопарк",
+      "key": "repair_all",
+      "scope": "save",
+      "title": "Починить весь автопарк"
+    },
+    {
+      "category": "Автопарк",
+      "key": "repair_unfixable",
+      "scope": "save",
+      "title": "Убрать неремонтируемый износ"
+    },
+    {
+      "category": "Автопарк",
+      "key": "repair_trucks",
+      "scope": "save",
+      "title": "Починить только фуры"
+    },
+    {
+      "category": "Автопарк",
+      "key": "repair_trailers",
+      "scope": "save",
+      "title": "Починить только прицепы"
+    },
+    {
+      "category": "Автопарк",
+      "key": "refuel_all",
+      "scope": "save",
+      "title": "Заправить всё"
+    },
+    {
+      "category": "Автопарк",
+      "key": "refuel_half",
+      "scope": "save",
+      "title": "Топливо: половина бака"
+    },
+    {
+      "category": "Автопарк",
+      "key": "refuel_trucks",
+      "scope": "save",
+      "title": "Заправить только фуры"
+    },
+    {
+      "category": "Автопарк",
+      "key": "refuel_trailers",
+      "scope": "save",
+      "title": "Заправить только прицепы"
+    },
+    {
+      "category": "Автопарк",
+      "key": "odometers_all",
+      "scope": "save",
+      "title": "Одометры: всё в ноль"
+    },
+    {
+      "category": "Автопарк",
+      "key": "odometers_trucks",
+      "scope": "save",
+      "title": "Одометры фур в ноль"
+    },
+    {
+      "category": "Автопарк",
+      "key": "odometers_trailers",
+      "scope": "save",
+      "title": "Одометры прицепов в ноль"
+    },
+    {
+      "category": "Автопарк",
+      "key": "profit_logs_reset",
+      "scope": "save",
+      "title": "Сбросить всю статистику рейсов"
+    },
+    {
+      "category": "Карта",
+      "key": "discovery_only",
+      "scope": "save",
+      "title": "Только discovery карты"
+    },
+    {
+      "category": "Карта",
+      "key": "map_dedupe",
+      "scope": "save",
+      "title": "Убрать дубли карты"
+    },
+    {
+      "category": "Гаражи",
+      "key": "garages_open_all",
+      "scope": "save",
+      "title": "Открыть все гаражи"
+    },
+    {
+      "category": "Гаражи",
+      "key": "garages_repair",
+      "scope": "save",
+      "title": "Починить пустые гаражи"
+    },
+    {
+      "category": "Гаражи",
+      "key": "garages_clear",
+      "scope": "save",
+      "title": "Убрать висячие ссылки гаражей"
+    },
+    {
+      "category": "Безопасность",
+      "key": "crash_repair",
+      "scope": "save",
+      "title": "Авто-починка рисков краша"
+    },
+    {
+      "category": "Безопасность",
+      "key": "paths_absolute",
+      "scope": "save",
+      "title": "Сделать data_path абсолютными"
+    },
+    {
+      "category": "Карьера",
+      "key": "career_truck",
+      "scope": "save",
+      "title": "Режим: грузовики"
+    },
+    {
+      "category": "Карьера",
+      "key": "career_alt",
+      "scope": "save",
+      "title": "Режим: автобусы/авто"
+    },
+    {
+      "category": "Config",
+      "key": "console_on",
+      "scope": "config",
+      "title": "Включить консоль ( ~ )"
+    },
+    {
+      "category": "Config",
+      "key": "console_off",
+      "scope": "config",
+      "title": "Выключить консоль"
+    },
+    {
+      "category": "Config",
+      "key": "plaintext_saves",
+      "scope": "config",
+      "title": "SII в текстовом формате"
+    },
+    {
+      "category": "Config",
+      "key": "binary_saves",
+      "scope": "config",
+      "title": "SII в бинарном формате"
+    },
+    {
+      "category": "Config",
+      "key": "fps_unlimited",
+      "scope": "config",
+      "title": "FPS: без лимита"
+    },
+    {
+      "category": "Config",
+      "key": "fps_60",
+      "scope": "config",
+      "title": "FPS: 60"
+    },
+    {
+      "category": "Config",
+      "key": "fps_120",
+      "scope": "config",
+      "title": "FPS: 120"
+    },
+    {
+      "category": "Config",
+      "key": "traffic_off",
+      "scope": "config",
+      "title": "Трафик: выключить"
+    },
+    {
+      "category": "Config",
+      "key": "traffic_full",
+      "scope": "config",
+      "title": "Трафик: 100%"
+    },
+    {
+      "category": "Config",
+      "key": "page_size_20",
+      "scope": "config",
+      "title": "Буфер страниц: 20"
+    },
+    {
+      "category": "Config",
+      "key": "page_size_default",
+      "scope": "config",
+      "title": "Буфер страниц: 10"
+    },
+    {
+      "category": "Config",
+      "key": "config_dedupe",
+      "scope": "config",
+      "title": "Убрать дубли cvar"
+    },
+    {
+      "category": "Config",
+      "key": "graphics_low",
+      "scope": "config",
+      "title": "Графика: низкая"
+    },
+    {
+      "category": "Config",
+      "key": "graphics_ultra",
+      "scope": "config",
+      "title": "Графика: ультра"
+    },
+    {
+      "category": "Config",
+      "key": "fps_best",
+      "scope": "config",
+      "title": "Пресет: лучший FPS"
+    },
+    {
+      "category": "Config",
+      "key": "fps_quality",
+      "scope": "config",
+      "title": "Пресет: лучшее качество"
+    },
+    {
+      "category": "Профиль",
+      "key": "lang_ru",
+      "scope": "profile",
+      "title": "Язык профиля: русский"
+    },
+    {
+      "category": "Профиль",
+      "key": "lang_en",
+      "scope": "profile",
+      "title": "Язык профиля: английский"
+    },
+    {
+      "category": "Профиль",
+      "key": "mods_dedupe",
+      "scope": "profile",
+      "title": "Моды: убрать дубли"
+    },
+    {
+      "category": "Профиль",
+      "key": "mods_sort",
+      "scope": "profile",
+      "title": "Моды: сортировка A–Z"
+    },
+    {
+      "category": "Профиль",
+      "key": "mods_reverse",
+      "scope": "profile",
+      "title": "Моды: обратный порядок"
+    },
+    {
+      "category": "Профиль",
+      "key": "mods_clear",
+      "scope": "profile",
+      "title": "Моды: очистить список"
+    },
+    {
+      "category": "Отчёты",
+      "key": "report_inventory",
+      "scope": "report",
+      "title": "Отчёт: инвентарь"
+    },
+    {
+      "category": "Отчёты",
+      "key": "report_duplicates",
+      "scope": "report",
+      "title": "Отчёт: повторные ID"
+    },
+    {
+      "category": "Отчёты",
+      "key": "report_garages",
+      "scope": "report",
+      "title": "Отчёт: гаражи"
+    },
+    {
+      "category": "Отчёты",
+      "key": "report_map",
+      "scope": "report",
+      "title": "Отчёт: карта"
+    },
+    {
+      "category": "Отчёты",
+      "key": "report_skills",
+      "scope": "report",
+      "title": "Отчёт: навыки"
+    },
+    {
+      "category": "Отчёты",
+      "key": "report_drivers",
+      "scope": "report",
+      "title": "Отчёт: водители"
+    },
+    {
+      "category": "Отчёты",
+      "key": "report_config",
+      "scope": "report",
+      "title": "Отчёт: config.cfg"
+    },
+    {
+      "category": "Отчёты",
+      "key": "report_mods",
+      "scope": "report",
+      "title": "Отчёт: активные моды"
+    },
+    {
+      "category": "Отчёты",
+      "key": "report_crash",
+      "scope": "report",
+      "title": "Отчёт: риски краша"
+    }
+  ],
+  "level": {
+    "-3": 0,
+    "0": 0,
+    "1": 0,
+    "100": 0,
+    "151": 0,
+    "30": 0,
+    "31": 0,
+    "999": 2
+  },
+  "money": [
+    {
+      "input": "",
+      "parsed": null,
+      "set_changed": 0,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "   ",
+      "parsed": null,
+      "set_changed": 0,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "abc",
+      "parsed": null,
+      "set_changed": 0,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "0",
+      "parsed": 0,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 0\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1",
+      "parsed": 1,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1500",
+      "parsed": 1500,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1500\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1 500",
+      "parsed": 1500,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1500\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1 500",
+      "parsed": 1500,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1500\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1'500",
+      "parsed": 1500,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1500\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1к",
+      "parsed": 1000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1k",
+      "parsed": 1000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1кк",
+      "parsed": 1000000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1000000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1kk",
+      "parsed": 1000000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1000000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1м",
+      "parsed": 1000000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1000000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1m",
+      "parsed": 1000000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1000000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1,500",
+      "parsed": 1500,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1500\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1,500,000",
+      "parsed": 1500000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1500000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "-1",
+      "parsed": null,
+      "set_changed": 0,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "999999999999999999999999",
+      "parsed": null,
+      "set_changed": 0,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "  1 000  ",
+      "parsed": 1000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "2кк",
+      "parsed": 2000000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 2000000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "12м",
+      "parsed": 12000000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 12000000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1 000 000",
+      "parsed": 1000000,
+      "set_changed": 1,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 1000000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    },
+    {
+      "input": "1e6",
+      "parsed": null,
+      "set_changed": 0,
+      "set_output": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n"
+    }
+  ],
+  "prefs": {
+    "accent_nav": true,
+    "always_on_top": false,
+    "auto_load_save": false,
+    "auto_refresh": false,
+    "backup_browser": true,
+    "backup_retention": 10,
+    "catalog_cache": true,
+    "compact_cards": false,
+    "config_backup": true,
+    "confirm_edits": false,
+    "copy_diagnostics": true,
+    "crash_log_button": true,
+    "game_running_warning": true,
+    "graphics_custom": true,
+    "hide_glows": false,
+    "instant_buttons": false,
+    "instant_scroll": false,
+    "keyboard_shortcuts": true,
+    "log_on_start": false,
+    "log_tail_lines": 200,
+    "low_memory": false,
+    "mod_active_only": false,
+    "mod_conflicts_only": false,
+    "mod_scan_debounce_ms": 320,
+    "mod_show_version": true,
+    "mod_sort": "priority",
+    "money_format": "space",
+    "money_quick": true,
+    "order_auto_match": true,
+    "order_history_limit": 20,
+    "overlay_custom_cities": false,
+    "overlay_history": true,
+    "overlay_hotkey": "F8",
+    "plugin_enabled_first": false,
+    "plugin_show_size": true,
+    "plugin_sort": "file",
+    "profile_backup": true,
+    "quick_folders": true,
+    "recent_limit": 8,
+    "reduce_motion": false,
+    "refresh_interval_s": 60,
+    "remember_geometry": true,
+    "remember_profile": false,
+    "remember_tab": false,
+    "save_age_days": 0,
+    "save_cache": true,
+    "scroll_duration": 240,
+    "scroll_step": 96,
+    "show_tips": true,
+    "skill_presets": true,
+    "sound_notifications": false,
+    "status_clock": false,
+    "toast_ms": 4600,
+    "toast_top": false,
+    "tooltip_delay": 400,
+    "trailer_damaged_only": false,
+    "ui_scale": 1.0,
+    "version_on_start": false
+  },
+  "sample_sii": "SiiNunit\n{\neconomy : economy.sii {\n money_account: 125000\n experience_points: 12500\n skills: 0, 0, 0, 0, 0, 0, 0\n}\ngarage : garage.0 {\n garage_id: 0\n status: 0\n data_path: \"def/garage/0\"\n}\nvehicle : truck.0 {\n odometer: 123456\n fuel: 0.1\n wear_engine: 0.9\n wear_chassis: 0.8\n}\nvehicle : trailer.0 {\n odometer: 999\n wear_body: 0.7\n}\ndriver_ai : driver.0 {\n experience_points: 9999\n skills: 0, 0, 0, 0, 0, 0, 0\n}\nprofit_log : profit_log.0 {\n stats_data: 12\n acc_distance_free: 9\n}\nconfig : config.sii {\n uset g_console \"0\"\n uset g_save_format \"0\"\n uset fps_limit \"60\"\n}\nprofile : profile.sii {\n language: \"english\"\n mods: \"a.z\", \"b.z\", \"a.z\"\n}\nvisited_cities: 10\nvisited_cities_count: 10\n}\n",
+  "themes": {
+    "Белый неон": {
+      "ACCENT": "#4F46E5",
+      "ACCENT_SOFT": "#DCD9FA",
+      "BG": "#F7F8FC",
+      "BORDER": "#D7DBEA",
+      "CYAN": "#167C9E",
+      "DANGER": "#C83A55",
+      "FAINT": "#959BAD",
+      "MUTED": "#5D6478",
+      "SIDE": "#EFF1F8",
+      "SUCCESS": "#128A67",
+      "SURFACE": "#FFFFFF",
+      "SURFACE_HI": "#F1F3FA",
+      "TEXT": "#16182A",
+      "WARN": "#B27608"
+    },
+    "Высокий контраст": {
+      "ACCENT": "#FFFF00",
+      "ACCENT_SOFT": "#5A5A00",
+      "BG": "#000000",
+      "BORDER": "#FFFF00",
+      "CYAN": "#00E5FF",
+      "DANGER": "#FF4D6D",
+      "FAINT": "#B0B0B0",
+      "MUTED": "#E0E0E0",
+      "SIDE": "#050505",
+      "SUCCESS": "#00FF88",
+      "SURFACE": "#0A0A0A",
+      "SURFACE_HI": "#161616",
+      "TEXT": "#FFFFFF",
+      "WARN": "#FFCC00"
+    },
+    "Графит": {
+      "ACCENT": "#A0A0AD",
+      "ACCENT_SOFT": "#44444E",
+      "BG": "#101012",
+      "BORDER": "#383840",
+      "CYAN": "#88B7C8",
+      "DANGER": "#E0828F",
+      "FAINT": "#6A6A74",
+      "MUTED": "#9A9AA5",
+      "SIDE": "#17171A",
+      "SUCCESS": "#69C9A8",
+      "SURFACE": "#1E1E22",
+      "SURFACE_HI": "#28282E",
+      "TEXT": "#EFEFF2",
+      "WARN": "#D8B46A"
+    },
+    "Космос": {
+      "ACCENT": "#7C5CFF",
+      "ACCENT_SOFT": "#34246B",
+      "BG": "#080611",
+      "BORDER": "#37295D",
+      "CYAN": "#62C8FF",
+      "DANGER": "#FF759B",
+      "FAINT": "#75679A",
+      "MUTED": "#A99BC8",
+      "SIDE": "#100C1F",
+      "SUCCESS": "#43D6AE",
+      "SURFACE": "#181230",
+      "SURFACE_HI": "#241B44",
+      "TEXT": "#F3EDFF",
+      "WARN": "#F3BE63"
+    },
+    "Лес": {
+      "ACCENT": "#67D58A",
+      "ACCENT_SOFT": "#1C5632",
+      "BG": "#080F0B",
+      "BORDER": "#2C5036",
+      "CYAN": "#68D5D0",
+      "DANGER": "#FF8195",
+      "FAINT": "#61856A",
+      "MUTED": "#96BD9E",
+      "SIDE": "#0E1A12",
+      "SUCCESS": "#59E0A1",
+      "SURFACE": "#14261A",
+      "SURFACE_HI": "#1D3524",
+      "TEXT": "#EDFFF0",
+      "WARN": "#E7C569"
+    },
+    "Монохром": {
+      "ACCENT": "#FFFFFF",
+      "ACCENT_SOFT": "#444444",
+      "BG": "#0A0A0A",
+      "BORDER": "#333333",
+      "CYAN": "#DDDDDD",
+      "DANGER": "#999999",
+      "FAINT": "#777777",
+      "MUTED": "#AAAAAA",
+      "SIDE": "#111111",
+      "SUCCESS": "#CCCCCC",
+      "SURFACE": "#181818",
+      "SURFACE_HI": "#222222",
+      "TEXT": "#FFFFFF",
+      "WARN": "#EEEEEE"
+    },
+    "Мятная": {
+      "ACCENT": "#2DD4A0",
+      "ACCENT_SOFT": "#174A3B",
+      "BG": "#081413",
+      "BORDER": "#245047",
+      "CYAN": "#54D8E8",
+      "DANGER": "#FF8098",
+      "FAINT": "#5A857A",
+      "MUTED": "#8FBDB0",
+      "SIDE": "#0C1D1B",
+      "SUCCESS": "#5BE6B0",
+      "SURFACE": "#102724",
+      "SURFACE_HI": "#173530",
+      "TEXT": "#E8FFF9",
+      "WARN": "#EBC56A"
+    },
+    "Неон": {
+      "ACCENT": "#FF4FD8",
+      "ACCENT_SOFT": "#702060",
+      "BG": "#0A0710",
+      "BORDER": "#3A2559",
+      "CYAN": "#54E5FF",
+      "DANGER": "#FF5B7D",
+      "FAINT": "#8B6FA3",
+      "MUTED": "#C4A5D6",
+      "SIDE": "#110B1B",
+      "SUCCESS": "#4FE0B0",
+      "SURFACE": "#191028",
+      "SURFACE_HI": "#25183B",
+      "TEXT": "#FFF0FF",
+      "WARN": "#FFD15C"
+    },
+    "Огненная": {
+      "ACCENT": "#FF6B57",
+      "ACCENT_SOFT": "#6B2A24",
+      "BG": "#160B0B",
+      "BORDER": "#5A2B2B",
+      "CYAN": "#62C3D8",
+      "DANGER": "#FF5C7A",
+      "FAINT": "#906A66",
+      "MUTED": "#C79A94",
+      "SIDE": "#220F0F",
+      "SUCCESS": "#63CFA2",
+      "SURFACE": "#2E1515",
+      "SURFACE_HI": "#3E1E1E",
+      "TEXT": "#FFF1EE",
+      "WARN": "#FFC95E"
+    },
+    "Океан": {
+      "ACCENT": "#22B8CF",
+      "ACCENT_SOFT": "#155A68",
+      "BG": "#06131C",
+      "BORDER": "#20506B",
+      "CYAN": "#6EE7F5",
+      "DANGER": "#FF7791",
+      "FAINT": "#5C849B",
+      "MUTED": "#8FB7CC",
+      "SIDE": "#0A1D2A",
+      "SUCCESS": "#3FD3A4",
+      "SURFACE": "#0E2738",
+      "SURFACE_HI": "#15364B",
+      "TEXT": "#E8F7FF",
+      "WARN": "#F0C55E"
+    },
+    "Пустыня": {
+      "ACCENT": "#E0A55A",
+      "ACCENT_SOFT": "#68461F",
+      "BG": "#14100B",
+      "BORDER": "#533E28",
+      "CYAN": "#6DBFC9",
+      "DANGER": "#F4807E",
+      "FAINT": "#92795A",
+      "MUTED": "#CDB593",
+      "SIDE": "#1E1710",
+      "SUCCESS": "#6EC59A",
+      "SURFACE": "#2A2016",
+      "SURFACE_HI": "#382B1D",
+      "TEXT": "#FFF6E8",
+      "WARN": "#FFD07A"
+    },
+    "Розовый закат": {
+      "ACCENT": "#FF8FA8",
+      "ACCENT_SOFT": "#743349",
+      "BG": "#150C12",
+      "BORDER": "#5A2D43",
+      "CYAN": "#7CC9DF",
+      "DANGER": "#FF6B7E",
+      "FAINT": "#9A7186",
+      "MUTED": "#D3A7BB",
+      "SIDE": "#201019",
+      "SUCCESS": "#66CBA1",
+      "SURFACE": "#2C1622",
+      "SURFACE_HI": "#3C1E2E",
+      "TEXT": "#FFF1F6",
+      "WARN": "#FFC978"
+    },
+    "Светлая": {
+      "ACCENT": "#5A50D8",
+      "ACCENT_SOFT": "#D9D5FB",
+      "BG": "#F4F5F8",
+      "BORDER": "#D5D8E2",
+      "CYAN": "#1B7FA3",
+      "DANGER": "#C63653",
+      "FAINT": "#949AAB",
+      "MUTED": "#5E6474",
+      "SIDE": "#ECEEF3",
+      "SUCCESS": "#128A67",
+      "SURFACE": "#FFFFFF",
+      "SURFACE_HI": "#F0F1F6",
+      "TEXT": "#171925",
+      "WARN": "#B87608"
+    },
+    "Северное сияние": {
+      "ACCENT": "#35E0C8",
+      "ACCENT_SOFT": "#145B56",
+      "BG": "#050D12",
+      "BORDER": "#245869",
+      "CYAN": "#54E0FF",
+      "DANGER": "#FF7B93",
+      "FAINT": "#5A8796",
+      "MUTED": "#8FBCC9",
+      "SIDE": "#0A1820",
+      "SUCCESS": "#41D69E",
+      "SURFACE": "#0F2530",
+      "SURFACE_HI": "#163545",
+      "TEXT": "#E9FDFF",
+      "WARN": "#F2C25E"
+    },
+    "Серый металл": {
+      "ACCENT": "#52607A",
+      "ACCENT_SOFT": "#CFD5E2",
+      "BG": "#E4E6EA",
+      "BORDER": "#BFC3CD",
+      "CYAN": "#31778F",
+      "DANGER": "#B24457",
+      "FAINT": "#969BA8",
+      "MUTED": "#606675",
+      "SIDE": "#D7D9DF",
+      "SUCCESS": "#18775F",
+      "SURFACE": "#F7F8FA",
+      "SURFACE_HI": "#E9EBF0",
+      "TEXT": "#20232B",
+      "WARN": "#A16812"
+    },
+    "Стальной": {
+      "ACCENT": "#8FB8D6",
+      "ACCENT_SOFT": "#324C61",
+      "BG": "#0B0E12",
+      "BORDER": "#33424F",
+      "CYAN": "#7BD2E8",
+      "DANGER": "#E87E8D",
+      "FAINT": "#697B89",
+      "MUTED": "#97A9B7",
+      "SIDE": "#11161C",
+      "SUCCESS": "#58C6A2",
+      "SURFACE": "#182028",
+      "SURFACE_HI": "#222D38",
+      "TEXT": "#EDF3F8",
+      "WARN": "#E8BC6C"
+    },
+    "Тёмная классика": {
+      "ACCENT": "#8B7BFF",
+      "ACCENT_SOFT": "#3D3578",
+      "BG": "#07070B",
+      "BORDER": "#26263A",
+      "CYAN": "#5CE0F0",
+      "DANGER": "#FF7A95",
+      "FAINT": "#60607A",
+      "MUTED": "#9A9AB0",
+      "SIDE": "#0C0C12",
+      "SUCCESS": "#34E0A8",
+      "SURFACE": "#12121A",
+      "SURFACE_HI": "#1A1A26",
+      "TEXT": "#F5F5FA",
+      "WARN": "#FFC94D"
+    },
+    "Тёмно-синяя": {
+      "ACCENT": "#4F8DF7",
+      "ACCENT_SOFT": "#1E3B70",
+      "BG": "#070B14",
+      "BORDER": "#22365A",
+      "CYAN": "#56D3F5",
+      "DANGER": "#FF7A90",
+      "FAINT": "#5D7396",
+      "MUTED": "#91A7C8",
+      "SIDE": "#0B1220",
+      "SUCCESS": "#35D0A5",
+      "SURFACE": "#101A2C",
+      "SURFACE_HI": "#172641",
+      "TEXT": "#EAF2FF",
+      "WARN": "#F7C35B"
+    },
+    "Фиолетовая": {
+      "ACCENT": "#A069F6",
+      "ACCENT_SOFT": "#3E2568",
+      "BG": "#0D0816",
+      "BORDER": "#3B285C",
+      "CYAN": "#5FC8F0",
+      "DANGER": "#FF7896",
+      "FAINT": "#7E67A0",
+      "MUTED": "#B199CC",
+      "SIDE": "#150D22",
+      "SUCCESS": "#43CEA4",
+      "SURFACE": "#1C1130",
+      "SURFACE_HI": "#291B42",
+      "TEXT": "#F6EEFF",
+      "WARN": "#F3C15A"
+    },
+    "Янтарь": {
+      "ACCENT": "#F0A93B",
+      "ACCENT_SOFT": "#6A4818",
+      "BG": "#14100A",
+      "BORDER": "#503D24",
+      "CYAN": "#64BDD4",
+      "DANGER": "#F27482",
+      "FAINT": "#8E7857",
+      "MUTED": "#C6AE86",
+      "SIDE": "#1D170E",
+      "SUCCESS": "#5BC49B",
+      "SURFACE": "#282013",
+      "SURFACE_HI": "#372B1A",
+      "TEXT": "#FFF6E4",
+      "WARN": "#FFD166"
+    }
+  },
+  "xp": {
+    "-5": 200,
+    "0": 200,
+    "1000000000": 987000,
+    "103700": 987000,
+    "111000": 987000,
+    "199": 987000,
+    "200": 987000,
+    "699": 987000,
+    "700": 987000,
+    "999999": 987000
+  }
+}
